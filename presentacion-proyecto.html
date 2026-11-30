@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta de Página Web para la Administración - T&F Inmobiliaria</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; overflow: hidden; }
+        .slide-container { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .slide { width: 100%; height: 100%; display: none; padding: 50px 70px; background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%); position: relative; overflow-y: auto; overflow-x: hidden; }
+        .slide.active { display: block; }
+        .slide::-webkit-scrollbar { width: 10px; }
+        .slide::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+        .slide::-webkit-scrollbar-thumb { background: #037d44; border-radius: 10px; }
+        .slide-content { max-width: 1150px; width: 100%; margin: 0 auto; }
+        .slide-bg { position: fixed; width: 300px; height: 300px; border-radius: 50%; opacity: 0.08; z-index: 1; pointer-events: none; }
+        .slide-bg.top-left { top: -50px; left: -50px; background: #037d44; }
+        .slide-bg.bottom-right { bottom: -50px; right: -50px; background: #037d44; }
+        .slide-title { font-size: 2.4em; font-weight: 700; color: #037d44; margin-bottom: 20px; text-align: center; position: relative; z-index: 2; }
+        .slide-subtitle { font-size: 1.2em; color: #555; margin-bottom: 20px; text-align: center; position: relative; z-index: 2; }
+        .content-box { background: linear-gradient(135deg, #037d44 0%, #026d35 100%); color: white; padding: 28px; border-radius: 12px; margin: 18px 0; box-shadow: 0 8px 25px rgba(3,125,68,0.2); position: relative; z-index: 2; }
+        .content-box h3 { font-size: 1.35em; margin-bottom: 15px; border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 8px; }
+        .content-box p { font-size: 1.05em; line-height: 1.7; margin-bottom: 12px; text-align: justify; }
+        .content-box p:last-child { margin-bottom: 0; }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; position: relative; z-index: 2; }
+        .info-card { background: white; padding: 24px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-left: 4px solid #037d44; }
+        .info-card h4 { color: #037d44; font-size: 1.15em; margin-bottom: 10px; }
+        .info-card p { color: #333; font-size: 0.98em; line-height: 1.7; text-align: justify; }
+        .tech-stack { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 12px; margin: 20px 0; position: relative; z-index: 2; }
+        .tech-item { background: white; padding: 16px 22px; border-radius: 10px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); min-width: 130px; }
+        .tech-item strong { display: block; color: #037d44; font-size: 1em; margin-bottom: 4px; }
+        .tech-item p { color: #333; font-size: 0.9em; }
+        .process-flow { background: white; padding: 22px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin: 18px 0; position: relative; z-index: 2; }
+        .process-step { display: flex; align-items: flex-start; margin-bottom: 16px; padding: 14px; background: #f9f9f9; border-radius: 8px; border-left: 4px solid #037d44; }
+        .process-step:last-child { margin-bottom: 0; }
+        .step-number { background: #037d44; color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 15px; flex-shrink: 0; font-size: 0.9em; }
+        .step-content h5 { color: #037d44; font-size: 1em; margin-bottom: 5px; }
+        .step-content p { color: #333; font-size: 0.92em; line-height: 1.6; text-align: justify; }
+        .controls { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); display: flex; gap: 15px; z-index: 100; }
+        button { background: #037d44; color: white; border: none; padding: 10px 22px; border-radius: 25px; cursor: pointer; font-size: 0.95em; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(3,125,68,0.3); }
+        button:hover { background: #026d35; transform: translateY(-2px); }
+        .slide-counter { position: fixed; top: 20px; right: 30px; font-size: 1em; color: #037d44; font-weight: 600; background: white; padding: 8px 18px; border-radius: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 100; }
+        .logo { text-align: center; font-size: 2.2em; margin-bottom: 15px; color: #037d44; font-weight: 700; }
+        .accent-line { width: 70px; height: 4px; background: #037d44; margin: 12px auto; border-radius: 2px; }
+        .links-section { margin-top: 30px; padding: 22px; background: white; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; position: relative; z-index: 2; }
+        .links-section h4 { color: #037d44; margin-bottom: 15px; font-size: 1.1em; }
+        .links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .link-btn { display: inline-block; background: #037d44; color: white; padding: 10px 25px; border-radius: 25px; text-decoration: none; font-size: 0.95em; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(3,125,68,0.3); }
+        .link-btn:hover { background: #026d35; transform: translateY(-2px); }
+        .highlight { background: rgba(3,125,68,0.15); padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #025c30; }
+        .metric-box { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; border-top: 4px solid #037d44; }
+        .metric-box .label { font-size: 0.95em; color: #333; line-height: 1.4; }
+        .timeline { position: relative; padding-left: 35px; margin: 20px 0; }
+        .timeline:before { content: ''; position: absolute; left: 13px; top: 0; bottom: 0; width: 3px; background: #037d44; }
+        .timeline-item { position: relative; margin-bottom: 18px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .timeline-item:before { content: ''; position: absolute; left: -28px; top: 22px; width: 13px; height: 13px; border-radius: 50%; background: #037d44; border: 3px solid white; }
+        .timeline-item h5 { color: #037d44; font-size: 1.1em; margin-bottom: 6px; }
+        .timeline-item p { color: #333; line-height: 1.6; font-size: 0.95em; text-align: justify; }
+        table { width: 100%; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin: 18px 0; border-collapse: collapse; position: relative; z-index: 2; }
+        th { background: #037d44; color: white; padding: 12px; text-align: left; font-size: 0.95em; }
+        td { padding: 12px; border-bottom: 1px solid #eee; color: #333; font-size: 0.9em; line-height: 1.5; }
+        tr:hover { background: #f9f9f9; }
+        .mvc-diagram { display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap; margin: 20px 0; position: relative; z-index: 2; }
+        .mvc-box { background: white; border: 2px solid #037d44; border-radius: 10px; padding: 20px; text-align: center; min-width: 160px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .mvc-box h5 { color: #037d44; font-size: 1.1em; margin-bottom: 8px; }
+        .mvc-box p { color: #333; font-size: 0.85em; line-height: 1.4; }
+        .mvc-arrow { font-size: 1.5em; color: #037d44; font-weight: bold; }
+        .folder-tree { background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 0.85em; line-height: 1.6; margin: 15px 0; position: relative; z-index: 2; overflow-x: auto; }
+        .folder-tree .folder { color: #4ec9b0; }
+        .folder-tree .file { color: #9cdcfe; }
+        .folder-tree .comment { color: #6a9955; }
+        @media (max-width: 768px) {
+            .slide-title { font-size: 1.8em; }
+            .info-grid { grid-template-columns: 1fr; }
+            .slide { padding: 25px 15px; }
+            .mvc-diagram { flex-direction: column; }
+            .mvc-arrow { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-bg top-left"></div>
+    <div class="slide-bg bottom-right"></div>
+
+    <div class="slide-counter">
+        <span id="currentSlide">1</span> / <span id="totalSlides">17</span>
+    </div>
+
+    <div class="controls">
+        <button onclick="previousSlide()">◀ Anterior</button>
+        <button onclick="nextSlide()">Siguiente ▶</button>
+    </div>
+
+    <div class="slide-container">
+
+        <!-- 1: Portada -->
+        <div class="slide active">
+            <div class="slide-content" style="text-align: center; padding-top: 18%;">
+                <div class="logo">🏢</div>
+                <h1 class="slide-title" style="font-size: 2.2em;">Propuesta de una sitio Web para la Administración de la Empresa T&F Asesoría Y Consultoría Inmobiliaria E.I.R.L</h1>
+                <div class="accent-line"></div>
+                <p style="color: #777; margin-top: 8px; font-size: 0.9em;">Chiclayo, Lambayeque — Perú</p>
+            </div>
+        </div>
+
+        <!-- 2: Antecedentes -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1 class="slide-title">Antecedentes</h1>
+                <div class="accent-line"></div>
+                <div class="content-box">
+                    <h3>El punto de partida de la empresa</h3>
+                    <p>T&F Asesoría y Consultoría Inmobiliaria E.I.R.L. es una empresa con presencia en el mercado inmobiliario de la región Lambayeque, dedicada a la asesoría en gestión inmobiliaria y al desarrollo de proyectos. Desde su constitución, ha operado con un esquema de trabajo basado en la confianza personal y el contacto directo con los clientes, lo que le ha permitido construir una cartera estable de propiedades y relaciones comerciales duraderas.</p>
+                    <p>Sin embargo, este crecimiento se ha sostenido sobre herramientas de gestión manual. La información de propiedades, clientes y documentos se ha registrado en hojas de cálculo individuales, en archivos de texto dispersos y en documentos físicos resguardados en oficina. La comunicación con los interesados se produce por WhatsApp, llamadas telefónicas y correo electrónico, sin un registro unificado que permita reconstruir el historial de cada negociación. Cada asesor administra su cartera según sus propios criterios, y la gerencia carece de visibilidad en tiempo real sobre el estado de las operaciones.</p>
+                    <p>Este esquema, funcional en una etapa inicial, comienza a mostrar sus limitaciones conforme el volumen de operaciones crece. La empresa ha identificado la necesidad de dar un salto cualitativo en su gestión, adoptando una plataforma web que centralice la información, ordene los procesos y proyecte una imagen moderna hacia el mercado. La presente propuesta responde a esa necesidad.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3: Problemática -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1 class="slide-title">Problemática Actual</h1>
+                <div class="accent-line"></div>
+                <div class="content-box">
+                    <h3>¿Cuál es la situación que motiva la propuesta?</h3>
+                    <p>La operación de T&F Inmobiliaria enfrenta hoy dificultades concretas derivadas de la dispersión de la información y la ausencia de herramientas integradas. Los registros de propiedades se encuentran en múltiples archivos sin control de versiones, lo que genera duplicidad y riesgo de pérdida de datos. El seguimiento de los clientes potenciales depende de la memoria del asesor y de anotaciones personales, lo que ocasiona que oportunidades valiosas se enfríen antes de concretarse. La documentación legal y contractual se resguarda en formatos físicos o digitales sin control de acceso, exponiendo a la empresa a riesgos de confidencialidad y extravío.</p>
+                    <p>Esta realidad se traduce en consecuencias medibles para el negocio: tiempo excesivo dedicado a tareas administrativas repetitivas, pérdida de leads por falta de seguimiento oportuno, imposibilidad de generar reportes confiables para la toma de decisiones y una imagen corporativa que no refleja la seriedad y la trayectoria de la empresa. La gerencia no cuenta con indicadores actualizados sobre el desempeño de los asesores, el estado de las negociaciones o la efectividad de las acciones comerciales, lo que limita su capacidad de reacción frente a un mercado competitivo.</p>
+                    <p>En síntesis, la problemática actual se define como la ausencia de un sistema integrado de gestión que articule la información, los procesos y la comunicación de la empresa, y que permita a T&F Inmobiliaria operar con la eficiencia, la trazabilidad y la proyección que su crecimiento exige.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4: Título del Proyecto -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1 class="slide-title">Título del Proyecto</h1>
+                <div class="accent-line"></div>
+                <div class="content-box" style="text-align: center; padding: 45px;">
+                    <h3 style="border: none; font-size: 1.6em; line-height: 1.5;">"Propuesta de una Página Web para la Administración de la Empresa T&F Asesoría y Consultoría Inmobiliaria E.I.R.L."</h3>
+                    <p style="text-align: center; margin-top: 20px; font-size: 1.1em; opacity: 0.95;">Plataforma web integral que articula la operación administrativa, la gestión comercial y la presencia digital de la empresa.</p>
+                </div>
+                <div class="info-grid" style="margin-top: 25px;">
+                    <div class="info-card">
+                        <h4>¿Qué comprende la propuesta?</h4>
+                        <p>La propuesta abarca el diseño, desarrollo e implementación de una plataforma web que centralice la información de propiedades, clientes y documentos; automatice los flujos de captación y seguimiento comercial; habilite un portal público para atraer nuevos interesados; y proporcione a la gerencia dashboards con indicadores actualizados para la toma de decisiones.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>¿A quién está dirigida?</h4>
+                        <p>La plataforma está dirigida a los cuatro perfiles que intervienen en la operación: el administrador, que gestiona el catálogo y los usuarios; el gerente, que supervisa el desempeño global; los asesores, que administran su cartera de clientes; y los inversionistas, que consultan el estado de sus inversiones. Cada uno accede a un panel diferenciado según su rol y responsabilidades.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5: Justificación -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1 class="slide-title">Justificación del Proyecto</h1>
+                <div class="accent-line"></div>
+                <div class="content-box">
+                    <h3>¿Cómo se justifica el desarrollo de esta aplicación?</h3>
+                    <p>La justificación del proyecto se sustenta en tres dimensiones complementarias. En primer lugar, una <strong>necesidad operativa</strong>: la empresa requiere un sistema que elimine la dispersión de información, reduzca la duplicidad de tareas y permita que los asesores se concentren en la atención al cliente en lugar de en la administración de datos. La plataforma centraliza en una base de datos única toda la información de propiedades, clientes y documentos, y automatiza los flujos de captación y asignación de leads.</p>
+                    <p>En segundo lugar, una <strong>necesidad estratégica</strong>: la gerencia carece hoy de visibilidad en tiempo real sobre el desempeño del negocio. La propuesta incorpora dashboards con indicadores de conversión, actividad de asesores y evolución de ventas, lo que permite identificar tendencias, detectar cuellos de botella y tomar decisiones informadas sin depender de percepciones o información tardía. Asimismo, la empresa proyecta una imagen moderna a través de un portal web público que refleja su seriedad y trayectoria.</p>
+                    <p>En tercer lugar, una <strong>necesidad de control y seguridad</strong>: la documentación sensible de clientes y contratos requiere un resguardo adecuado. La plataforma implementa validaciones en la carga de archivos, control de acceso por roles y registro de auditoría de las acciones críticas, lo que protege la información de la empresa y de sus clientes. La inversión se justifica por el retorno esperado en eficiencia, conversión y posicionamiento, y por la base sólida que establece para el crecimiento futuro de la empresa.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6: Objetivos y Alcance -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1 class="slide-title">Objetivos y Alcance</h1>
+                <div class="accent-line"></div>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h4>Objetivo General</h4>
+                        <p>Desarrollar una plataforma web que centralice la operación de T&F Inmobiliaria, automatice el seguimiento comercial y proporcione herramientas de análisis para la gerencia, mejorando la eficiencia operativa y la conversión de clientes.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>Alcance Funcional</h4>
+                        <p>El sistema abarca el portal público de propiedades y proyectos, el panel administrativo con CRUD completo, el panel de asesores con gestión de cartera, el panel de gerencia con reportes, y el portal de inversionistas. Incluye autenticación por roles, gestión documental y exportación de datos.</p>
+                    </div>
+                </div>
+                <div class="content-box" style="margin-top: 18px;">
+                    <h3>Arquitectura MVC: separación de responsabilidades</h3>
+                    <p>El sistema sigue el patrón <strong>Modelo-Vista-Controlador</strong>. Los <strong>modelos</strong> Eloquent representan las entidades del negocio y gestionan las relaciones entre tablas. Las <strong>vistas</strong> Blade organizadas por módulo y rol componen la interfaz. Los <strong>controladores</strong> contienen la lógica de negocio y orquestan las operaciones. Las <strong>rutas</strong> protegidas con middleware de autenticación y rol garantizan que cada usuario acceda solo a lo que le corresponde.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7: Stack Tecnológico -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1 class="slide-title">Stack Tecnológico</h1>
+                <div class="accent-line"></div>
+                <div class="tech-stack">
+                    <div class="tech-item"><strong>Backend</strong><p>PHP 8.2</p><p>Laravel 11</p></div>
+                    <div class="tech-item"><strong>Base de Datos</strong><p>MySQL 8.0</p><p>Eloquent ORM</p></div>
+                    <div class="tech-item"><strong>Frontend</strong><p>Blade Templates</p><p>Tailwind CSS</p></div>
+                    <div class="tech-item"><strong>Servidor</strong><p>Apache 2.4</p><p>XAMPP</p></div>
+                    <div class="tech-item"><strong>Autenticación</strong><p>Laravel Auth</p><p>Sessions DB</p></div>
+                    <div class="tech-item"><strong>Email</strong><p>Resend API</p><p>SMTP</p></div>
+                </div>
+                <div class="content-box" style="margin-top: 15px;">
+                    <h3>Decisiones técnicas clave</h3>
+                    <p>Se eligió Laravel por su madurez, su ORM que simplifica las consultas y sus migraciones que versionan el esquema. MySQL ofrece confiabilidad relacional y compatibilidad con el entorno de despliegue. Blade con Tailwind permite construir interfaces responsivas sin dependencia excesiva de JavaScript. La autenticación nativa con sesiones en base de datos y el middleware de roles personalizado completan la capa de seguridad.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8: Base de Datos -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1 class="slide-title">Diseño de la Base de Datos</h1>
+                <div class="accent-line"></div>
+                <div class="content-box">
+                    <h3>Modelo relacional y organización de tablas</h3>
+                    <p>El esquema se organiza en torno a la tabla <strong>propiedades</strong>, que actúa como eje del catálogo. Para manejar las distintas tipologías sin redundancia, se emplean tablas especializadas: <strong>propiedad_casa</strong>, <strong>propiedad_departamento</strong>, <strong>propiedad_terreno</strong> y <strong>propiedad_lote</strong>, cada una con los atributos específicos de su tipo y vinculadas por relación uno a uno con la tabla principal.</p>
+                    <p>Alrededor de este núcleo se articulan las entidades comerciales: <strong>perfiles</strong> concentra datos personales, <strong>contactos</strong> registra leads del portal web, <strong>cliente_natural</strong> y <strong>cliente_juridico</strong> almacenan clientes con su asesor asignado, y <strong>historial_estado_cliente</strong> documenta cada transición del proceso de venta con fecha, usuario y motivo. Las tablas de <strong>documentos</strong>, <strong>asistencias</strong> y <strong>proyectos</strong> completan el modelo.</p>
+                </div>
+                <div class="info-grid" style="margin-top: 15px;">
+                    <div class="info-card"><h4>Relaciones principales</h4><p>Un usuario tiene un perfil. Un asesor tiene muchos clientes. Un cliente tiene muchas propiedades de interés. Una propiedad tiene muchas imágenes. Un cliente tiene muchos registros en el historial de estados.</p></div>
+                    <div class="info-card"><h4>Integridad referencial</h4><p>Las claves foráneas garantizan que no existan registros huérfanos. Las migraciones versionan cada cambio en el esquema, permitiendo reconstruir la base de datos desde cero en cualquier entorno.</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9: Estructura del Proyecto Laravel -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1 class="slide-title">Estructura del Proyecto Laravel</h1>
+                <div class="accent-line"></div>
+                <div class="content-box">
+                    <h3>Organización de carpetas y archivos</h3>
+                    <p>Laravel organiza el código en una estructura de carpetas clara que separa las responsabilidades. A continuación se describe el propósito de cada directorio principal y cómo se relaciona con el patrón MVC.</p>
+                </div>
+                <div class="folder-tree">
+                    <div><span class="folder">📁 app/</span> <span class="comment">— Lógica de negocio</span></div>
+                    <div>&nbsp;&nbsp;├── <span class="folder">Http/Controllers/</span> <span class="comment">— Controladores que orquestan las peticiones</span></div>
+                    <div>&nbsp;&nbsp;├── <span class="folder">Models/</span> <span class="comment">— Modelos Eloquent (entidades y relaciones)</span></div>
+                    <div>&nbsp;&nbsp;├── <span class="folder">Middleware/</span> <span class="comment">— Filtros de autenticación y roles</span></div>
+                    <div>&nbsp;&nbsp;└── <span class="folder">Providers/</span> <span class="comment">— Configuración de servicios</span></div>
+                    <div>&nbsp;</div>
+                    <div><span class="folder">📁 database/</span> <span class="comment">— Migraciones y seeders</span></div>
+                    <div>&nbsp;&nbsp;├── <span class="folder">migrations/</span> <span class="comment">— Definición versionada del esquema</span></div>
+                    <div>&nbsp;&nbsp;└── <span class="folder">seeders/</span> <span class="comment">— Datos iniciales de prueba</span></div>
+                    <div>&nbsp;</div>
+                    <div><span class="folder">📁 resources/views/</span> <span class="comment">— Vistas Blade (interfaz)</span></div>
+                    <div>&nbsp;&nbsp;├── <span class="folder">layouts/</span> <span class="comment">— Plantillas base reutilizables</span></div>
+                    <div>&nbsp;&nbsp;├── <span class="folder">components/</span> <span class="comment">— Componentes reutilizables (navbar, footer, modals)</span></div>
+                    <div>&nbsp;&nbsp;├── <span class="folder">auth/</span> <span class="comment">— Login, registro, recuperación</span></div>
+                    <div>&nbsp;&nbsp;└── <span class="folder">dashboard/</span> <span class="comment">— Vistas por rol (admin, asesor, gerente, inversionista)</span></div>
+                    <div>&nbsp;</div>
+                    <div><span class="folder">📁 routes/</span> <span class="comment">— Enrutamiento</span></div>
+                    <div>&nbsp;&nbsp;└── <span class="file">web.php</span> <span class="comment">— Definición de rutas públicas y protegidas</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10: MVC en detalle -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1 class="slide-title">Patrón MVC en el Sistema</h1>
+                <div class="accent-line"></div>
+                <div class="content-box">
+                    <h3>Flujo de una petición: ejemplo real</h3>
+                    <p>Cuando un usuario solicita ver el listado de propiedades, la petición llega al servidor y se procesa siguiendo el patrón MVC. Primero, el <strong>enrutador</strong> (routes/web.php) identifica la ruta y dirige la petición al controlador correspondiente. El <strong>controlador</strong> (PropiedadController) solicita los datos al <strong>modelo</strong> (Propiedad) y recibe una colección de objetos. Luego, el controlador pasa esos datos a la <strong>vista</strong> (propiedades/index.blade.php), que genera el HTML final y lo devuelve al navegador del usuario.</p>
+                </div>
+                <div class="mvc-diagram">
+                    <div class="mvc-box">
+                        <h5>Modelo</h5>
+                        <p>Representa los datos y las reglas de negocio. Gestiona las relaciones entre entidades y las consultas a la base de datos.</p>
+                    </div>
+                    <div class="mvc-arrow">→</div>
+                    <div class="mvc-box">
+                        <h5>Controlador</h5>
+                        <p>Recibe la petición, procesa la lógica, interactúa con el modelo y decide qué vista mostrar al usuario.</p>
+                    </div>
+                    <div class="mvc-arrow">→</div>
+                    <div class="mvc-box">
+                        <h5>Vista</h5>
+                        <p>Presenta la información al usuario. Es la interfaz que ve el cliente y se genera con plantillas Blade.</p>
+                    </div>
+                </div>
+                <div class="content-box" style="margin-top: 15px;">
+                    <h3>Ejemplo concreto: listado de propiedades</h3>
+                    <p><strong>Ruta:</strong> <span class="highlight">GET /propiedades</span> → <strong>Controlador:</strong> <span class="highlight">PropiedadController@index</span> → <strong>Modelo:</strong> <span class="highlight">Propiedad::with('imagenes')->get()</span> → <strong>Vista:</strong> <span class="highlight">propiedades.index</span> recibe la colección y renderiza las tarjetas. Cada capa tiene una responsabilidad única y bien definida: el modelo no sabe de HTML, la vista no consulta la base de datos, y el controlador no mezcla lógica de presentación con lógica de negocio.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 11: Módulos del Sistema -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1 class="slide-title">Módulos del Sistema</h1>
+                <div class="accent-line"></div>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h4>Portal Público</h4>
+                        <p>Catálogo de propiedades con filtros por tipo, precio y ubicación. Fichas detalladas con galería de imágenes y características. Proyectos inmobiliarios por categoría. Formularios de contacto con validación de identidad en tiempo real. Enlaces directos a WhatsApp.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>Panel Administrador</h4>
+                        <p>CRUD completo de propiedades con formularios dinámicos según tipología. Gestión de proyectos, categorías, usuarios y gerencias. Administración de contactos con cambio de estado y asignación a asesores. Repositorio de documentos con control de acceso. Reportes exportables.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>Panel Asesor</h4>
+                        <p>Cartera personal de clientes naturales y jurídicos. Registro de interacciones y cambios de estado. Historial completo de cada cliente. Registro de asistencia con geolocalización. Gestión de documentos propios. Edición de perfil y agenda de visitas.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>Panel Gerencia e Inversionistas</h4>
+                        <p>La gerencia accede a dashboards con indicadores de conversión, actividad de asesores y evolución de ventas. Los inversionistas consultan el estado de sus inversiones, contratos suscritos y documentación legal asociada.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 12: Flujo de Captación -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1 class="slide-title">Flujo de Captación y Seguimiento</h1>
+                <div class="accent-line"></div>
+                <div class="process-flow">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h5>Atracción desde el portal público</h5>
+                            <p>El interesado navega el catálogo, encuentra una propiedad o proyecto de su interés y completa el formulario de contacto. La información publicada está actualizada y filtrada por tipología, lo que reduce consultas improductivas.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h5>Validación de identidad</h5>
+                            <p>El sistema solicita el DNI y, mediante la integración con API Peru, autocompleta nombres y apellidos. Este paso elimina errores de digitación y agiliza la atención. El contacto se registra con estado "nuevo" y se genera un enlace de WhatsApp con mensaje pre-formateado.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h5>Asignación y primera respuesta</h5>
+                            <p>El administrador revisa el contacto en su panel, evalúa el interés declarado y lo asigna al asesor cuya experiencia se ajuste mejor al tipo de propiedad. El asesor recibe la notificación y accede a los datos completos para establecer el primer contacto.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h5>Acompañamiento y registro</h5>
+                            <p>Cada interacción relevante queda registrada: visitas, condiciones conversadas, documentos solicitados. El asesor actualiza el estado del cliente conforme avanza la negociación, y cada cambio queda documentado en el historial con fecha, usuario y motivo, permitiendo auditoría completa del proceso.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 13: Autenticación y Seguridad -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1 class="slide-title">Autenticación y Seguridad</h1>
+                <div class="accent-line"></div>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h4>Login y sesiones</h4>
+                        <p>Validación de email y contraseña con hash bcrypt. Solo usuarios activos pueden ingresar. Sesiones almacenadas en base de datos. Redirección automática al dashboard según rol. Tokens CSRF en todos los formularios para prevenir ataques.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>Recuperación de contraseña</h4>
+                        <p>El usuario ingresa su email, el sistema genera un código de 6 dígitos con expiración de 15 minutos y lo envía por correo vía Resend API. El código se valida antes de permitir el cambio de contraseña. Los códigos previos se invalidan automáticamente.</p>
+                    </div>
+                </div>
+                <div class="process-flow" style="margin-top: 15px;">
+                    <h3 style="color: #037d44; margin-bottom: 12px;">Seguridad en documentos</h3>
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content"><h5>Validación de extensión</h5><p>Lista blanca de tipos permitidos: PDF, JPG, PNG, GIF, WebP, CSV, DOC, DOCX, XLS, XLSX, PPT, PPTX, TXT. Cualquier otra extensión es rechazada.</p></div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content"><h5>Verificación de MIME type</h5><p>Se comprueba que el tipo real del archivo coincida con los tipos permitidos, independientemente de la extensión declarada.</p></div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content"><h5>Detección de firma de archivo</h5><p>Se leen los primeros bytes del archivo para detectar ejecutables (MZ), comprimidos (PK, Rar!, 7z). Archivos maliciosos son bloqueados aunque cambien su extensión.</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 14: Roles y Permisos -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1 class="slide-title">Sistema de Roles y Permisos</h1>
+                <div class="accent-line"></div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rol</th>
+                            <th>Accesos</th>
+                            <th>Restricciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Administrador</strong></td>
+                            <td>CRUD de propiedades, proyectos, usuarios, contactos, documentos. Reportes y configuración del sistema.</td>
+                            <td>Sin restricciones. Control total.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gerente</strong></td>
+                            <td>Dashboards ejecutivos, reportes de desempeño, gestión de usuarios y documentos estratégicos.</td>
+                            <td>No crea ni edita propiedades. No elimina administradores.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Asesor</strong></td>
+                            <td>Gestión de sus clientes asignados, registro de asistencia con GPS, historial de estados, documentos propios.</td>
+                            <td>Solo ve sus clientes. No accede a reportes globales ni configuración.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Inversionista</strong></td>
+                            <td>Consulta de inversiones activas, contratos y documentos legales.</td>
+                            <td>Solo lectura. No accede a áreas administrativas.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="content-box" style="margin-top: 15px;">
+                    <h3>Implementación del control de acceso</h3>
+                    <p>El middleware <strong>RoleMiddleware</strong> intercepta cada petición y verifica que el usuario autenticado tenga el rol requerido para la ruta. En las vistas, las directivas Blade <strong>@can</strong> y <strong>@cannot</strong> ocultan o muestran elementos según los permisos del usuario. Los grupos de rutas organizan los accesos por rol, y las validaciones en los controladores impiden operaciones no autorizadas incluso si se intenta acceder directamente por URL.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 15: Integración de APIs -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1 class="slide-title">Integración de APIs Externas</h1>
+                <div class="accent-line"></div>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h4>API Peru — Validación DNI/RUC</h4>
+                        <p>El usuario ingresa su documento en el formulario. JavaScript envía una petición AJAX al backend. Laravel consulta la API externa y, si encuentra los datos, autocompleta nombres y apellidos en el formulario sin mensajes molestos. Funciona con DNI (8 dígitos) y RUC (11 dígitos).</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>Resend — Envío de emails</h4>
+                        <p>Para recuperación de contraseña y notificaciones, el sistema genera el contenido HTML con plantilla profesional y lo envía vía POST a la API de Resend. Se manejan errores con reintentos automáticos para garantizar la entrega.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>WhatsApp — Contacto directo</h4>
+                        <p>El sistema genera enlaces wa.me con mensaje pre-formateado que incluye datos del cliente y tipo de solicitud. Se abren en nueva pestaña y funcionan tanto en escritorio como en móvil.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>Geolocation API — Asistencia GPS</h4>
+                        <p>Los asesores registran entrada y salida con coordenadas geográficas capturadas por el navegador. Las coordenadas se almacenan en la base de datos para auditoría y se visualizan en el dashboard administrativo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 16: Logros Alcanzados -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1 class="slide-title">Logros Alcanzados</h1>
+                <div class="accent-line"></div>
+                <div class="content-box">
+                    <h3>Lo que se ha conseguido con la implementación</h3>
+                    <p>La plataforma ha transformado la operación de T&F Inmobiliaria. La información que antes residía en archivos dispersos y en la memoria de cada asesor se encuentra ahora centralizada y accesible desde cualquier dispositivo con conexión a internet. El tiempo dedicado a tareas de registro y búsqueda manual se ha reducido significativamente, liberando capacidad para que el equipo comercial se concentre en la atención al cliente y en la concreción de negociaciones.</p>
+                    <p>La gerencia cuenta con una visión actualizada del pulso del negocio que antes debía reconstruir a partir de reportes tardíos. Los indicadores de conversión, la actividad de los asesores y la evolución de las ventas están disponibles en tiempo real, lo que permite identificar tendencias y tomar decisiones informadas sin depender de percepciones o información incompleta. Los asesores, por su parte, disponen de una herramienta que ordena su trabajo diario, les recuerda el seguimiento pendiente y les permite registrar cada interacción de manera estructurada.</p>
+                    <p>En el plano documental, la empresa ha ganado tranquilidad. Los contratos, documentos de identidad y escrituras que antes se resguardaban en formatos físicos o digitales sin control de acceso se encuentran ahora en un repositorio seguro, con validaciones que impiden la carga de archivos maliciosos y con permisos que garantizan que cada usuario acceda solo a lo que le corresponde. La imagen proyectada hacia los clientes e inversionistas también se ha visto fortalecida por un portal web profesional que refleja la seriedad y la modernidad de la empresa.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 17: Mejoras Futuras y Cierre -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1 class="slide-title">Mejoras Futuras y Cierre</h1>
+                <div class="accent-line"></div>
+                <div class="content-box">
+                    <h3>Hoja de ruta para la evolución del sistema</h3>
+                    <p>El sistema no es un producto terminado, sino una plataforma viva que continuará evolucionando junto con las necesidades del negocio. La hoja de ruta prevista contempla tres horizontes de mejora que se implementarán de manera incremental, aprovechando la arquitectura modular con la que fue construido.</p>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h5>Consolidación y ajuste</h5>
+                        <p>Optimizar la experiencia de usuario en función del uso real, incorporar notificaciones y recordatorios automáticos para los asesores, y refinar los dashboards para que respondan con precisión a las preguntas de la gerencia.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h5>Automatización avanzada</h5>
+                        <p>Automatizar la generación de contratos desde plantillas, implementar el cálculo automático de comisiones y establecer reportes programados que lleguen a los destinatarios sin intervención manual.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h5>Expansión de capacidades</h5>
+                        <p>Incorporar tours virtuales de propiedades, integración con entidades financieras para precalificación de créditos, análisis predictivo de leads, aplicación móvil nativa para asesores y chatbot con inteligencia artificial para atención al cliente.</p>
+                    </div>
+                </div>
+                <div class="content-box" style="margin-top: 20px; text-align: center;">
+                    <h3 style="border: none; font-size: 1.4em;">¡Gracias por su Atención!</h3>
+                    <p style="text-align: center; margin-top: 10px;">T&F Asesoría y Consultoría Inmobiliaria E.I.R.L. — Chiclayo, Lambayeque</p>
+                    <p style="text-align: center; margin-top: 8px;">Email: geraldmarcelochaponan@gmail.com | Teléfono: +51 932 359 551</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            slides[currentSlide].scrollTop = 0;
+            document.getElementById('currentSlide').textContent = currentSlide + 1;
+        }
+        function nextSlide() { showSlide(currentSlide + 1); }
+        function previousSlide() { showSlide(currentSlide - 1); }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); previousSlide(); }
+        });
+        showSlide(0);
+    </script>
+</body>
+</html>
