@@ -226,6 +226,45 @@
       z-index: 2; pointer-events: none;
     }
 
+    /* ===== BOTÓN FLOTANTE DEMO TENSORFLOW.JS ===== */
+    .demo-fab {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #db2777, #6b21a8);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: .03em;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(219, 39, 119, .45);
+      transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s;
+      animation: fabPop .8s cubic-bezier(.34,1.56,.64,1) 1.2s both, fabPulse 3s ease-in-out infinite 2s;
+    }
+    .demo-fab:hover, .demo-fab:focus-visible {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 16px 40px rgba(219, 39, 119, .6);
+      outline: none;
+    }
+    .demo-fab i { font-size: 20px; }
+    @keyframes fabPop {
+      from { opacity: 0; transform: translateY(40px) scale(.8); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes fabPulse {
+      0%, 100% { box-shadow: 0 10px 30px rgba(219, 39, 119, .45); }
+      50%      { box-shadow: 0 10px 40px rgba(219, 39, 119, .8), 0 0 0 8px rgba(219, 39, 119, .12); }
+    }
+
     @media (max-width: 1150px) {
       body { overflow: auto; display: block; padding: 60px 14px 25px; }
       #map { width: 100%; height: auto; display: flex; flex-direction: column; align-items: center; gap: 15px; padding: 20px 0; }
@@ -238,6 +277,7 @@
       .modal-body { padding: 18px; }
       .modal-head h2 { font-size: 19px; }
       .close { padding: 9px; font-size: 12px; }
+      .demo-fab { right: 12px; bottom: 12px; padding: 11px 16px; font-size: 12px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -321,6 +361,15 @@
       </span>
     </button>
   </div>
+
+  <!-- BOTÓN QUE LLEVA AL DEMO DE DETECCIÓN DE ROSTROS -->
+  <a class="demo-fab"
+     href="https://geraldmarcelochaponan-lang.github.io/geraldmarcelochapona-lang.github.io/MODELO-FACILA-TENSORFLOW-JS.html"
+     target="_blank" rel="noopener"
+     title="Abrir demo de detección de rostros con TensorFlow.js">
+    <i class="bi bi-camera-video"></i>
+    Probar demo · Detección de rostros
+  </a>
 
   <div class="overlay" id="overlay">
     <div class="modal" id="modal" style="--accent:#1236e8;">
@@ -467,10 +516,6 @@
           </div>
         `
       }
-
-      <a href="https://geraldmarcelochaponan-lang.github.io/geraldmarcelochapona-lang.github.io/MODELO-FACILA-TENSORFLOW-JS.html" class="boton-enlace">
-        Ir al Detector de Rostros
-      </a>
     };
 
     const overlay = document.getElementById('overlay');
