@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detector de rostros - TensorFlow.js + Face API</title>
+    <!-- Cargar face-api.js -->
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f7fa;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+            margin: 0;
+            color: #1e293b;
+        }
+        h1 {
+            font-weight: 600;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+        .subtitle {
+            color: #475569;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.15);
+            padding: 1.8rem 2rem 2rem 2rem;
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .upload-area {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        .btn {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            padding: 0.7rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #1e293b;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn:hover:not(:disabled) {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+        .btn-primary {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: white;
+        }
+        .btn-primary:hover:not(:disabled) {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        #fileInput {
+            display: none;
+        }
+        .canvas-container {
+            margin-top: 1.5rem;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #f1f5f9;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.03);
+            min-height: 200px;
+            max-width: 100%;
+        }
+        canvas {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+        }
+        .status {
+            margin-top: 1.2rem;
+            font-size: 1rem;
+            min-height: 2.2rem;
+            padding: 0.4rem 1.2rem;
+            background: #eef2ff;
+            border-radius: 40px;
+            color: #1e40af;
+            font-weight: 500;
+            display: inline-block;
+        }
+        .status.error {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+        .status.info {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+        .footer-note {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Detección de rostros</h1>
+    <p class="subtitle">Sube una imagen y se marcarán los rostros con rectángulos azules</p>
+
+    <div class="card">
+        <div class="upload-area">
+            <input type="file" id="fileInput" accept="image/*">
+            <button class="btn" id="uploadBtn" onclick="document.getElementById('fileInput').click()">
+                📁 Seleccionar imagen
+            </button>
+            <button class="btn btn-primary" id="detectBtn" disabled>
+                🔎 Detectar rostros
+            </button>
+        </div>
+
+        <div class="canvas-container" id="canvasContainer">
+            <canvas id="previewCanvas"></canvas>
+        </div>
+
+        <div id="status" class="status info">Esperando imagen...</div>
+        <div class="footer-note">
+            Modelo: SSD MobileNet v1 · TensorFlow.js + face-api.js
+        </div>
+    </div>
+
+    <script>
+        (async function() {
+            // ----- Referencias a elementos -----
+            const fileInput = document.getElementById('fileInput');
+            const uploadBtn = document.getElementById('uploadBtn');
+            const detectBtn = document.getElementById('detectBtn');
+            const canvas = document.getElementById('previewCanvas');
+            const ctx = canvas.getContext('2d');
+            const statusDiv = document.getElementById('status');
+
+            // ----- Variables de estado -----
+            let originalImage = null;
+            let currentImageLoaded = false;
+            let modelLoaded = false;
+
+            // ----- Configuración (URL CORREGIDA) -----
+            // Usamos el paquete @vladmandic/face-api que sí expone los modelos en jsDelivr
+            const MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.3/model';
+            
+            const DETECTION_OPTIONS = new faceapi.SsdMobilenetv1Options({
+                minConfidence: 0.4,
+                maxResults: 50
+            });
+
+            // ----- Funciones auxiliares -----
+            function setStatus(message, type = 'info') {
+                statusDiv.textContent = message;
+                statusDiv.className = 'status ' + type;
+            }
+
+            function updateButtonStates() {
+                detectBtn.disabled = !(modelLoaded && currentImageLoaded);
+            }
+
+            // ----- Carga del modelo (al iniciar) -----
+            async function loadModel() {
+                try {
+                    setStatus('⏳ Cargando modelo de detección de rostros...', 'info');
+                    await faceapi.nets.ssdMobilenetv1.loadFromUri(MODEL_URL);
+                    modelLoaded = true;
+                    setStatus('✅ Modelo cargado. Ahora sube una imagen.', 'info');
+                    updateButtonStates();
+                } catch (error) {
+                    console.error('Error al cargar el modelo:', error);
+                    setStatus('❌ Error al cargar el modelo. Revisa la consola.', 'error');
+                }
+            }
+
+            // ----- Dibujar la imagen original en el canvas -----
+            function drawOriginalImage() {
+                if (!originalImage) return;
+                const maxWidth = 800;
+                let width = originalImage.width;
+                let height = originalImage.height;
+                if (width > maxWidth) {
+                    const ratio = maxWidth / width;
+                    width = maxWidth;
+                    height = originalImage.height * ratio;
+                }
+                canvas.width = width;
+                canvas.height = height;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(originalImage, 0, 0, canvas.width, canvas.height);
+            }
+
+            // ----- Dibujar rectángulos azules sobre los rostros detectados -----
+            function drawFaceRectangles(detections) {
+                if (!originalImage) return;
+                drawOriginalImage(); // Redibuja la base
+
+                if (!detections || detections.length === 0) {
+                    setStatus('😕 No se detectaron rostros con suficiente confianza.', 'info');
+                    return;
+                }
+
+                const scaleX = canvas.width / originalImage.width;
+                const scaleY = canvas.height / originalImage.height;
+
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = '#2563eb'; // Azul
+                ctx.shadowColor = 'rgba(37, 99, 235, 0.5)';
+                ctx.shadowBlur = 8;
+
+                detections.forEach((detection) => {
+                    const box = detection.box;
+                    const x = box.x * scaleX;
+                    const y = box.y * scaleY;
+                    const w = box.width * scaleX;
+                    const h = box.height * scaleY;
+                    ctx.strokeRect(x, y, w, h);
+                });
+
+                ctx.shadowBlur = 0;
+                ctx.shadowColor = 'transparent';
+
+                const count = detections.length;
+                setStatus(`✅ Se detectaron ${count} rostro${count !== 1 ? 's' : ''}.`, 'info');
+            }
+
+            // ----- Detección de rostros -----
+            async function detectFaces() {
+                if (!originalImage || !modelLoaded) return;
+
+                try {
+                    setStatus('⏳ Detectando rostros...', 'info');
+                    detectBtn.disabled = true;
+                    await new Promise(resolve => setTimeout(resolve, 20));
+
+                    const detections = await faceapi.detectAllFaces(originalImage, DETECTION_OPTIONS);
+                    drawFaceRectangles(detections);
+                } catch (error) {
+                    console.error('Error en la detección:', error);
+                    setStatus('❌ Error al detectar rostros. Revisa la consola.', 'error');
+                } finally {
+                    detectBtn.disabled = false;
+                    updateButtonStates();
+                }
+            }
+
+            // ----- Manejo de la carga de archivo -----
+            fileInput.addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                if (!file.type.startsWith('image/')) {
+                    setStatus('❌ Por favor, selecciona un archivo de imagen válido.', 'error');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        originalImage = img;
+                        currentImageLoaded = true;
+                        drawOriginalImage();
+                        setStatus('🖼️ Imagen cargada. Pulsa "Detectar rostros".', 'info');
+                        updateButtonStates();
+                    };
+                    img.onerror = () => setStatus('❌ Error al cargar la imagen.', 'error');
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+                fileInput.value = '';
+            });
+
+            detectBtn.addEventListener('click', detectFaces);
+            await loadModel();
+        })();
+    </script>
+</body>
+</html>
