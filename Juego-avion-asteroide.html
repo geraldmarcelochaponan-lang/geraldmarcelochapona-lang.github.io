@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>🚀 Lluvia de Asteroides</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #000;
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+    user-select: none;
+    cursor: crosshair;
+  }
+  #game {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(#000428, #004e92);
+  }
+
+  .estrella {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: parpadeo 2s infinite alternate;
+  }
+  @keyframes parpadeo { from { opacity: 0.2; } to { opacity: 1; } }
+
+  .nave, .asteroide, .cohete {
+    position: absolute;
+    line-height: 1;
+    will-change: transform;
+    pointer-events: none;
+  }
+  .nave     { font-size: 46px; transition: left .05s linear; }
+  .asteroide{ font-size: 42px; }
+  .cohete   { font-size: 26px; }
+
+  #tierra {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    height: 70px;
+    font-size: 55px;
+    line-height: 70px;
+    white-space: nowrap;
+    overflow: hidden;
+    background: linear-gradient(#1a5d1a, #0d3b0d);
+    border-top: 3px solid #2ecc71;
+    animation: moverTierra 8s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes moverTierra {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  #hud {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 20px;
+    z-index: 10;
+    text-shadow: 0 0 6px #000;
+    pointer-events: none;
+  }
+  #hud div { margin-bottom: 4px; }
+
+  .pantalla {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.78);
+    z-index: 20;
+    text-align: center;
+    padding: 20px;
+    cursor: default;
+  }
+  .pantalla h1 { font-size: 42px; margin-bottom: 16px; }
+  .pantalla p  { font-size: 18px; margin-bottom: 20px; opacity: 0.85; line-height: 1.5; }
+  .pantalla button {
+    font-size: 20px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 10px;
+    background: #2ecc71;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform .15s;
+  }
+  .pantalla button:hover { transform: scale(1.08); }
+  .oculto { display: none !important; }
+</style>
+</head>
+<body>
+
+<div id="game">
+  <div id="hud">
+    <div>☄️ Puntos: <span id="puntos">0</span></div>
+    <div>⏩ Velocidad: <span id="vel">1.0</span>x</div>
+  </div>
+
+  <div id="tierra">🌍🌎🌏🌍🌎🌏🌍🌎🌏🌍🌎🌏🌍🌎🌏🌍🌎🌏🌍🌎🌏🌍🌎🌏🌍🌎🌏🌍🌎🌏🌍🌎🌏🌍🌎🌏</div>
+
+  <!-- Pantalla inicio -->
+  <div class="pantalla" id="pantallaInicio">
+    <h1>🚀 Lluvia de Asteroides</h1>
+    <p>
+      Mueve el <b>mouse</b> para mover la nave 🛸<br>
+      Haz <b>click</b> para disparar 🚀<br>
+      No dejes que los asteroides toquen la Tierra 🌍
+    </p>
+    <button id="btnJugar">Jugar</button>
+  </div>
+
+  <!-- Pantalla fin -->
+  <div class="pantalla oculto" id="pantallaFin">
+    <h1>💥 ¡Game Over!</h1>
+    <p>Asteroides destruidos: <span id="puntosFin">0</span></p>
+    <button id="btnReiniciar">Reintentar</button>
+  </div>
+</div>
+
+<script>
+// ================== CONFIGURACIÓN ==================
+const VELOCIDAD_BASE     = 2;      // velocidad asteroides al inicio
+const VELOCIDAD_COHETE   = 10;     // velocidad del cohete (px/frame)
+const INTERVALO_AUMENTO  = 10000;  // cada 10 s sube la velocidad
+const DISPARO_COOLDOWN   = 200;    // ms mínimos entre disparos
+const SPAWN_ASTEROIDE    = 900;    // ms entre asteroides
+
+// ================== REFERENCIAS ==================
+const game           = document.getElementById('game');
+const puntosEl       = document.getElementById('puntos');
+const velEl          = document.getElementById('vel');
+const pantallaInicio = document.getElementById('pantallaInicio');
+const pantallaFin    = document.getElementById('pantallaFin');
+const puntosFinEl    = document.getElementById('puntosFin');
+
+// ================== ESTADO ==================
+let jugando       = false;
+let puntos        = 0;
+let velocidad     = 1;
+let naveX         = 0;
+let ultimoDisparo = 0;
+let asteroides    = [];
+let cohetes       = [];
+let timers        = { spawn: null, velocidad: null, loop: null };
+
+// ================== NAVE ==================
+const nave = document.createElement('div');
+nave.className = 'nave';
+nave.textContent = '🛸';
+game.appendChild(nave);
+
+function altoTierra() { return 70; }
+function yNave()      { return game.clientHeight - altoTierra() - 60; }
+
+function posicionarNave() {
+  const max = game.clientWidth - 46;
+  naveX = Math.max(0, Math.min(max, naveX));
+  nave.style.left = naveX + 'px';
+  nave.style.top  = yNave() + 'px';
+}
+
+// ================== ESTRELLAS ==================
+(function crearEstrellas() {
+  for (let i = 0; i < 60; i++) {
+    const e = document.createElement('div');
+    e.className = 'estrella';
+    const t = Math.random() * 2 + 1;
+    e.style.width = t + 'px';
+    e.style.height = t + 'px';
+    e.style.left = Math.random() * 100 + '%';
+    e.style.top  = Math.random() * 100 + '%';
+    e.style.animationDelay = Math.random() * 2 + 's';
+    game.appendChild(e);
+  }
+})();
+
+// ================== DISPARO ==================
+function disparar() {
+  if (!jugando) return;
+  const ahora = performance.now();
+  if (ahora - ultimoDisparo < DISPARO_COOLDOWN) return;
+  ultimoDisparo = ahora;
+
+  const cohete = document.createElement('div');
+  cohete.className = 'cohete';
+  cohete.textContent = '🚀';
+
+  const x = naveX + 10;
+  const y = yNave() - 20;
+
+  cohete.style.left = x + 'px';
+  cohete.style.top  = y + 'px';
+  game.appendChild(cohete);
+
+  cohetes.push({ el: cohete, x, y });
+}
+
+// ================== ASTEROIDES ==================
+function crearAsteroide() {
+  if (!jugando) return;
+
+  const a = document.createElement('div');
+  a.className = 'asteroide';
+  const tipos = ['☄️', '🪨', '🌑'];
+  a.textContent = tipos[Math.floor(Math.random() * tipos.length)];
+
+  const x = Math.random() * (game.clientWidth - 50);
+  a.style.left = x + 'px';
+  a.style.top  = '-60px';
+  game.appendChild(a);
+
+  asteroides.push({
+    el: a,
+    x,
+    y: -60,
+    vel: VELOCIDAD_BASE * velocidad * (0.8 + Math.random() * 0.6)
+  });
+
+  timers.spawn = setTimeout(crearAsteroide, SPAWN_ASTEROIDE * (0.5 + Math.random()));
+}
+
+// ================== COLISIÓN ==================
+function colision(a, b) {
+  return Math.abs(a.x - b.x) < 35 && Math.abs(a.y - b.y) < 35;
+}
+
+// ================== EXPLOSIÓN ==================
+function crearExplosion(x, y) {
+  const e = document.createElement('div');
+  e.textContent = '💥';
+  e.style.position = 'absolute';
+  e.style.left = x + 'px';
+  e.style.top  = y + 'px';
+  e.style.fontSize = '50px';
+  e.style.pointerEvents = 'none';
+  e.style.transition = 'transform .4s, opacity .4s';
+  game.appendChild(e);
+  requestAnimationFrame(() => {
+    e.style.transform = 'scale(2)';
+    e.style.opacity = '0';
+  });
+  setTimeout(() => e.remove(), 450);
+}
+
+// ================== BUCLE ==================
+function loop() {
+  if (!jugando) return;
+
+  // Cohetes
+  for (let i = cohetes.length - 1; i >= 0; i--) {
+    const c = cohetes[i];
+    c.y -= VELOCIDAD_COHETE;
+    c.el.style.top = c.y + 'px';
+    if (c.y < -40) {
+      c.el.remove();
+      cohetes.splice(i, 1);
+    }
+  }
+
+  // Asteroides
+  const limiteTierra = game.clientHeight - altoTierra();
+  for (let i = asteroides.length - 1; i >= 0; i--) {
+    const a = asteroides[i];
+    a.y += a.vel;
+    a.el.style.top = a.y + 'px';
+
+    // Toca tierra → Game Over
+    if (a.y + 40 >= limiteTierra) {
+      terminar();
+      return;
+    }
+
+    // Colisión con cohete
+    for (let j = cohetes.length - 1; j >= 0; j--) {
+      const c = cohetes[j];
+      if (colision(a, c)) {
+        crearExplosion(a.x, a.y);
+        a.el.remove();
+        c.el.remove();
+        asteroides.splice(i, 1);
+        cohetes.splice(j, 1);
+        puntos++;
+        puntosEl.textContent = puntos;
+        break;
+      }
+    }
+  }
+
+  timers.loop = requestAnimationFrame(loop);
+}
+
+// ================== AUMENTO VELOCIDAD ==================
+function aumentarVelocidad() {
+  if (!jugando) return;
+  velocidad = Math.min(velocidad + 0.3, 5);
+  velEl.textContent = velocidad.toFixed(1);
+  timers.velocidad = setTimeout(aumentarVelocidad, INTERVALO_AUMENTO);
+}
+
+// ================== INICIO / FIN ==================
+function iniciar() {
+  asteroides.forEach(a => a.el.remove());
+  cohetes.forEach(c => c.el.remove());
+  asteroides = [];
+  cohetes = [];
+  puntos = 0;
+  velocidad = 1;
+  puntosEl.textContent = 0;
+  velEl.textContent = '1.0';
+
+  naveX = game.clientWidth / 2 - 23;
+  posicionarNave();
+
+  pantallaInicio.classList.add('oculto');
+  pantallaFin.classList.add('oculto');
+
+  jugando = true;
+  timers.loop = requestAnimationFrame(loop);
+  timers.spawn = setTimeout(crearAsteroide, 600);
+  timers.velocidad = setTimeout(aumentarVelocidad, INTERVALO_AUMENTO);
+}
+
+function terminar() {
+  jugando = false;
+  clearTimeout(timers.spawn);
+  clearTimeout(timers.velocidad);
+  cancelAnimationFrame(timers.loop);
+
+  crearExplosion(game.clientWidth / 2 - 25, game.clientHeight - altoTierra() - 30);
+
+  asteroides.forEach(a => a.el.remove());
+  cohetes.forEach(c => c.el.remove());
+  asteroides = [];
+  cohetes = [];
+
+  puntosFinEl.textContent = puntos;
+  pantallaFin.classList.remove('oculto');
+}
+
+// ================== CONTROLES MOUSE ==================
+// Mover la nave siguiendo el mouse (solo eje X)
+game.addEventListener('mousemove', e => {
+  if (!jugando) return;
+  const rect = game.getBoundingClientRect();
+  naveX = e.clientX - rect.left - 23;
+  posicionarNave();
+});
+
+// Click = disparar
+game.addEventListener('mousedown', e => {
+  if (!jugando) return;
+  if (e.button === 0) disparar();
+});
+
+// Click sostenido = disparo continuo (opcional)
+let clickSostenido = false;
+game.addEventListener('mousedown', () => { clickSostenido = true; });
+window.addEventListener('mouseup',   () => { clickSostenido = false; });
+setInterval(() => { if (clickSostenido && jugando) disparar(); }, 100);
+
+// ================== CONTROLES TÁCTILES ==================
+game.addEventListener('touchstart', e => {
+  if (!jugando) return;
+  e.preventDefault();
+  const rect = game.getBoundingClientRect();
+  const t = e.touches[0];
+  naveX = t.clientX - rect.left - 23;
+  posicionarNave();
+  disparar();
+}, { passive: false });
+
+game.addEventListener('touchmove', e => {
+  if (!jugando) return;
+  e.preventDefault();
+  const rect = game.getBoundingClientRect();
+  const t = e.touches[0];
+  naveX = t.clientX - rect.left - 23;
+  posicionarNave();
+}, { passive: false });
+
+// ================== BOTONES ==================
+document.getElementById('btnJugar').onclick     = iniciar;
+document.getElementById('btnReiniciar').onclick = iniciar;
+
+// Reajustar al redimensionar
+window.addEventListener('resize', () => { if (jugando) posicionarNave(); });
+</script>
+</body>
+</html>
