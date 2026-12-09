@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Feliz Navidad, Diana 🎄</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rojo: #c41e3a;
+    --rojo-oscuro: #8b0000;
+    --verde: #0f5132;
+    --verde-claro: #1a7a4a;
+    --dorado: #ffd700;
+    --dorado-suave: #feca57;
+    --blanco-nieve: #f0f4ff;
+    --azul-noche: #0a1628;
+  }
+
+  body {
+    min-height: 100vh;
+    background: 
+      radial-gradient(ellipse at 20% 10%, rgba(196, 30, 58, 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(15, 81, 50, 0.2) 0%, transparent 50%),
+      linear-gradient(180deg, #0a1628 0%, #0d1f1a 50%, #1a0a0f 100%);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    overflow-x: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 20px 40px;
+    color: #fff;
+  }
+
+  /* ===== ESTRELLAS ===== */
+  .star {
+    position: fixed;
+    width: 2px; height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 3s infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes twinkle {
+    0% { opacity: 0.2; transform: scale(0.6); }
+    100% { opacity: 1; transform: scale(1.5); box-shadow: 0 0 8px #ffd700; }
+  }
+
+  /* ===== ESTRELLAS FUGACES ===== */
+  .shooting-star {
+    position: fixed;
+    width: 2px; height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px 2px #ffd700;
+    animation: shoot 4s linear infinite;
+    z-index: 0;
+    opacity: 0;
+  }
+  .shooting-star::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 0;
+    width: 80px; height: 1px;
+    background: linear-gradient(90deg, #ffd700, transparent);
+    transform: translateY(-50%);
+  }
+  @keyframes shoot {
+    0% { opacity: 0; transform: translate(0, 0); }
+    10% { opacity: 1; }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translate(300px, 300px); }
+  }
+
+  /* ===== NIEVE ===== */
+  .snowflake {
+    position: fixed;
+    top: -10px;
+    color: #f0f4ff;
+    opacity: 0.85;
+    animation: fall linear infinite;
+    pointer-events: none;
+    z-index: 1;
+    text-shadow: 0 0 6px rgba(255,255,255,0.6);
+  }
+  @keyframes fall {
+    to { transform: translateY(105vh) rotate(720deg); }
+  }
+
+  /* ===== BOLAS DE NAVIDAD FLOTANTES ===== */
+  .ornament {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    animation: float 6s ease-in-out infinite;
+    box-shadow: inset -5px -5px 15px rgba(0,0,0,0.4), 0 0 20px rgba(255,215,0,0.2);
+  }
+  .ornament::after {
+    content: '';
+    position: absolute;
+    top: 15%; left: 20%;
+    width: 25%; height: 25%;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    filter: blur(2px);
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(15deg); }
+  }
+
+  /* ===== LUCES SUPERIORES ===== */
+  .lights {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-around;
+    padding: 6px 4px;
+    z-index: 5;
+    background: linear-gradient(180deg, rgba(0,0,0,0.3), transparent);
+  }
+  .light {
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    animation: blink 2s infinite alternate;
+    box-shadow: 0 0 15px currentColor, 0 0 30px currentColor, 0 0 45px currentColor;
+    position: relative;
+  }
+  .light::before {
+    content: '';
+    position: absolute;
+    top: -6px; left: 50%;
+    transform: translateX(-50%);
+    width: 2px; height: 6px;
+    background: #333;
+  }
+  @keyframes blink {
+    0% { opacity: 0.25; transform: scale(0.7); }
+    100% { opacity: 1; transform: scale(1.15); }
+  }
+
+  /* ===== ENCABEZADO ===== */
+  .header {
+    text-align: center;
+    z-index: 3;
+    margin-bottom: 25px;
+    animation: fadeInDown 1.2s ease;
+  }
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .tree-top {
+    font-size: 3.8em;
+    display: inline-block;
+    animation: treeGlow 2.5s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 25px rgba(26, 122, 74, 0.9));
+  }
+  @keyframes treeGlow {
+    from { transform: scale(1) rotate(-4deg); filter: drop-shadow(0 0 15px rgba(26,122,74,0.6)); }
+    to { transform: scale(1.12) rotate(4deg); filter: drop-shadow(0 0 40px rgba(26,122,74,1)); }
+  }
+
+  h1 {
+    font-size: 2.8em;
+    font-weight: normal;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #ffd700 0%, #c41e3a 25%, #ffd700 50%, #1a7a4a 75%, #ffd700 100%);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 8s ease infinite;
+    filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.4));
+    margin: 10px 0;
+  }
+  @keyframes gradientMove {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .subtitle {
+    font-size: 1.2em;
+    color: #f0f4ff;
+    font-style: italic;
+    letter-spacing: 4px;
+    text-shadow: 0 0 15px rgba(240, 244, 255, 0.5);
+  }
+
+  .divider {
+    width: 180px;
+    height: 2px;
+    margin: 22px auto;
+    background: linear-gradient(90deg, transparent, #ffd700, #c41e3a, #ffd700, transparent);
+    border-radius: 2px;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+  }
+
+  /* ===== CARRUSEL 3D ===== */
+  .carousel-section {
+    width: 100%;
+    max-width: 950px;
+    height: 400px;
+    perspective: 1400px;
+    position: relative;
+    z-index: 3;
+    margin: 10px 0 20px;
+  }
+
+  .carousel {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+  }
+
+  .card-3d {
+    position: absolute;
+    width: 280px;
+    height: 360px;
+    left: 50%;
+    top: 50%;
+    margin-left: -140px;
+    margin-top: -180px;
+    border-radius: 22px;
+    padding: 32px 26px;
+    background: 
+      linear-gradient(145deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04)),
+      radial-gradient(circle at 50% 0%, rgba(196, 30, 58, 0.25), transparent 60%);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    box-shadow: 
+      0 25px 60px rgba(0,0,0,0.7),
+      inset 0 0 40px rgba(255,215,0,0.06),
+      0 0 30px rgba(196, 30, 58, 0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    transition: box-shadow 0.5s ease, transform 1s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s ease;
+    overflow: hidden;
+  }
+
+  .card-3d::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(255,215,0,0.18) 0%, transparent 55%);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+  }
+
+  .card-3d.active::before {
+    opacity: 1;
+  }
+
+  /* Borde decorativo navideño */
+  .card-3d::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 16px;
+    border: 1px dashed rgba(255, 215, 0, 0.25);
+    pointer-events: none;
+  }
+
+  .card-3d .icon {
+    font-size: 2.8em;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 15px rgba(255,215,0,0.7));
+    animation: iconPulse 2s ease-in-out infinite alternate;
+  }
+  @keyframes iconPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.12); }
+  }
+
+  .card-3d h3 {
+    font-size: 1.35em;
+    color: #ffd700;
+    margin-bottom: 15px;
+    font-weight: normal;
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 15px rgba(255,215,0,0.5);
+  }
+
+  .card-3d p {
+    font-size: 0.95em;
+    line-height: 1.75;
+    color: #f0f4ff;
+    font-style: italic;
+  }
+
+  .card-3d .signature {
+    margin-top: 18px;
+    font-size: 0.9em;
+    color: #ff9ff3;
+    letter-spacing: 1px;
+    font-style: normal;
+    text-shadow: 0 0 10px rgba(255,159,243,0.4);
+  }
+
+  /* ===== CONTROLES ===== */
+  .carousel-controls {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+    margin-bottom: 10px;
+  }
+
+  .nav-btn {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,215,0,0.5);
+    background: linear-gradient(145deg, rgba(196,30,58,0.3), rgba(15,81,50,0.3));
+    color: #ffd700;
+    font-size: 1.6em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(255,215,0,0.2);
+  }
+  .nav-btn:hover {
+    background: linear-gradient(145deg, rgba(196,30,58,0.6), rgba(15,81,50,0.6));
+    box-shadow: 0 0 35px rgba(255,215,0,0.6);
+    transform: scale(1.12);
+  }
+  .nav-btn:active {
+    transform: scale(0.95);
+  }
+
+  .dots {
+    display: flex;
+    gap: 10px;
+  }
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid rgba(255,215,0,0.3);
+  }
+  .dot.active {
+    background: #ffd700;
+    box-shadow: 0 0 15px #ffd700, 0 0 25px rgba(255,215,0,0.5);
+    transform: scale(1.5);
+  }
+
+  /* ===== DEDICATORIA ===== */
+  .dedication {
+    margin-top: 30px;
+    text-align: center;
+    z-index: 3;
+    animation: fadeIn 2s ease 0.5s both;
+    max-width: 600px;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .dedication p {
+    font-size: 1.05em;
+    color: #d0d8e8;
+    font-style: italic;
+    line-height: 1.7;
+  }
+
+  .dedication .from {
+    margin-top: 15px;
+    font-size: 1.25em;
+    color: #ffd700;
+    letter-spacing: 3px;
+    font-style: normal;
+    text-shadow: 0 0 20px rgba(255,215,0,0.6);
+    animation: glowPulse 3s ease-in-out infinite alternate;
+  }
+  @keyframes glowPulse {
+    from { text-shadow: 0 0 15px rgba(255,215,0,0.4); }
+    to { text-shadow: 0 0 30px rgba(255,215,0,0.9), 0 0 50px rgba(196,30,58,0.5); }
+  }
+
+  /* ===== CONFETI ===== */
+  .confetti {
+    position: fixed;
+    width: 10px; height: 10px;
+    top: -10px;
+    z-index: 20;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    body { padding-top: 60px; }
+    h1 { font-size: 1.9em; letter-spacing: 1px; }
+    .subtitle { font-size: 1em; letter-spacing: 2px; }
+    .tree-top { font-size: 2.8em; }
+    .carousel-section { height: 340px; }
+    .card-3d { 
+      width: 230px; height: 310px; 
+      margin-left: -115px; margin-top: -155px; 
+      padding: 22px 18px; 
+    }
+    .card-3d h3 { font-size: 1.1em; }
+    .card-3d p { font-size: 0.85em; }
+    .card-3d .icon { font-size: 2em; }
+    .nav-btn { width: 44px; height: 44px; font-size: 1.3em; }
+    .dedication p { font-size: 0.95em; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Estrellas -->
+<div id="stars"></div>
+
+<!-- Luces -->
+<div class="lights" id="lights"></div>
+
+<!-- Encabezado -->
+<div class="header">
+  <div class="tree-top">🎄</div>
+  <h1>Feliz Navidad, Diana</h1>
+  <p class="subtitle">Medina Urrutia</p>
+  <div class="divider"></div>
+</div>
+
+<!-- Carrusel 3D -->
+<div class="carousel-section">
+  <div class="carousel" id="carousel"></div>
+</div>
+
+<!-- Controles -->
+<div class="carousel-controls">
+  <button class="nav-btn" onclick="moveCarousel(-1)">‹</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" onclick="moveCarousel(1)">›</button>
+</div>
+
+<!-- Dedicatoria -->
+<div class="dedication">
+  <p>Que esta Navidad ilumine tu camino con luz propia,<br>
+  y que el año nuevo te traiga todo lo que tu corazón desea.</p>
+  <p class="from">— De Gerald Marcelo 💫</p>
+</div>
+
+<script>
+  // ===== ESTRELLAS =====
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top = Math.random() * 100 + 'vh';
+    s.style.animationDelay = (Math.random() * 3) + 's';
+    s.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    starsEl.appendChild(s);
+  }
+
+  // ===== ESTRELLAS FUGACES =====
+  for (let i = 0; i < 3; i++) {
+    const ss = document.createElement('div');
+    ss.className = 'shooting-star';
+    ss.style.left = Math.random() * 60 + 'vw';
+    ss.style.top = Math.random() * 40 + 'vh';
+    ss.style.animationDelay = (Math.random() * 8) + 's';
+    ss.style.animationDuration = (Math.random() * 3 + 3) + 's';
+    document.body.appendChild(ss);
+  }
+
+  // ===== NIEVE =====
+  const snowChars = ['❄','❅','❆','✻','✼','❉','•','*'];
+  for (let i = 0; i < 60; i++) {
+    const snow = document.createElement('div');
+    snow.className = 'snowflake';
+    snow.textContent = snowChars[Math.floor(Math.random()*snowChars.length)];
+    snow.style.left = Math.random() * 100 + 'vw';
+    snow.style.fontSize = (Math.random() * 1.1 + 0.5) + 'em';
+    snow.style.animationDuration = (Math.random() * 7 + 6) + 's';
+    snow.style.animationDelay = (Math.random() * 7) + 's';
+    snow.style.opacity = Math.random() * 0.6 + 0.3;
+    document.body.appendChild(snow);
+  }
+
+  // ===== BOLAS DE NAVIDAD FLOTANTES =====
+  const ornamentColors = ['#c41e3a', '#0f5132', '#ffd700', '#8b0000', '#1a7a4a', '#feca57'];
+  for (let i = 0; i < 8; i++) {
+    const o = document.createElement('div');
+    o.className = 'ornament';
+    const size = Math.random() * 30 + 25;
+    o.style.width = size + 'px';
+    o.style.height = size + 'px';
+    o.style.background = `radial-gradient(circle at 30% 30%, ${ornamentColors[i % ornamentColors.length]}, ${ornamentColors[i % ornamentColors.length]}dd)`;
+    o.style.left = Math.random() * 90 + 5 + 'vw';
+    o.style.top = Math.random() * 80 + 10 + 'vh';
+    o.style.animationDelay = (Math.random() * 4) + 's';
+    o.style.animationDuration = (Math.random() * 3 + 5) + 's';
+    o.style.opacity = 0.6;
+    document.body.appendChild(o);
+  }
+
+  // ===== LUCES =====
+  const lightColors = ['#ffd700','#c41e3a','#0f5132','#feca57','#ff6b6b','#1a7a4a'];
+  const lightsEl = document.getElementById('lights');
+  for (let i = 0; i < 26; i++) {
+    const light = document.createElement('div');
+    light.className = 'light';
+    const c = lightColors[i % lightColors.length];
+    light.style.background = c;
+    light.style.color = c;
+    light.style.animationDelay = (Math.random() * 2) + 's';
+    lightsEl.appendChild(light);
+  }
+
+  // ===== MENSAJES DE GERALD MARCELO =====
+  const mensajes = [
+    {
+      icon: '🌟',
+      titulo: 'Para ti, Diana',
+      texto: 'Hay personas que llegan a nuestra vida y la iluminan sin darse cuenta. Tú eres una de ellas. Que esta Navidad brille para ti tanto como tú brillas para los demás.',
+      firma: '— Gerald Marcelo'
+    },
+    {
+      icon: '🎁',
+      titulo: 'Un deseo especial',
+      texto: 'Deseo que cada sueño que guardas en tu corazón encuentre su camino. Que los 17 años te traigan aventuras, risas y momentos que atesores para siempre.',
+      firma: '— Gerald Marcelo'
+    },
+    {
+      icon: '✨',
+      titulo: 'Tu luz',
+      texto: 'No dejes nunca de ser como eres: auténtica, alegre y con ese corazón enorme. El mundo necesita más personas como tú. Feliz Navidad, Diana.',
+      firma: '— Gerald Marcelo'
+    },
+    {
+      icon: '🌙',
+      titulo: 'Bajo las estrellas',
+      texto: 'Esta noche, mientras las estrellas brillan, quiero que sepas que alguien piensa en ti con cariño. Que la magia de la Navidad te abrace fuerte.',
+      firma: '— Gerald Marcelo'
+    },
+    {
+      icon: '💫',
+      titulo: 'Siempre adelante',
+      texto: 'La vida es un regalo y tú estás en una etapa hermosa. Sigue tus pasiones, ríe mucho y nunca olvides lo valiosa que eres. Felices fiestas, Diana.',
+      firma: '— Gerald Marcelo'
+    },
+    {
+      icon: '🎄',
+      titulo: 'Con cariño',
+      texto: 'Que esta Navidad sea el inicio de un año lleno de bendiciones para ti y tu familia. Gracias por existir y por ser parte de mis mejores recuerdos.',
+      firma: '— Gerald Marcelo'
+    }
+  ];
+
+  // ===== CONSTRUIR CARRUSEL =====
+  const carousel = document.getElementById('carousel');
+  const dotsEl = document.getElementById('dots');
+  const total = mensajes.length;
+  let current = 0;
+
+  mensajes.forEach((m, i) => {
+    const card = document.createElement('div');
+    card.className = 'card-3d';
+    card.innerHTML = `
+      <div class="icon">${m.icon}</div>
+      <h3>${m.titulo}</h3>
+      <p>${m.texto}</p>
+      <div class="signature">${m.firma}</div>
+    `;
+    carousel.appendChild(card);
+
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goTo(i);
+    dotsEl.appendChild(dot);
+  });
+
+  const cards = document.querySelectorAll('.card-3d');
+  const dots = document.querySelectorAll('.dot');
+  const angle = 360 / total;
+
+  function updateCarousel() {
+    const radius = 420;
+    cards.forEach((card, i) => {
+      const cardAngle = angle * (i - current);
+      const rad = (cardAngle * Math.PI) / 180;
+      const x = Math.sin(rad) * radius;
+      const z = Math.cos(rad) * radius - radius;
+      const rotateY = -cardAngle;
+      const scale = z > -100 ? 1 : 0.65;
+      const opacity = Math.abs(cardAngle) < 90 ? 1 : 0.25;
+      card.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${rotateY}deg) scale(${scale})`;
+      card.style.opacity = opacity;
+      card.classList.toggle('active', i === current);
+    });
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  function moveCarousel(dir) {
+    current = (current + dir + total) % total;
+    updateCarousel();
+  }
+
+  function goTo(i) {
+    current = i;
+    updateCarousel();
+  }
+
+  updateCarousel();
+
+  // ===== AUTO-AVANCE =====
+  let autoPlay = setInterval(() => moveCarousel(1), 5500);
+
+  document.querySelector('.carousel-section').addEventListener('mouseenter', () => clearInterval(autoPlay));
+  document.querySelector('.carousel-section').addEventListener('mouseleave', () => {
+    autoPlay = setInterval(() => moveCarousel(1), 5500);
+  });
+
+  // ===== CONFETI AL CARGAR =====
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const colors = ['#ffd700','#c41e3a','#0f5132','#feca57','#ff6b6b','#1a7a4a','#fff'];
+      for (let i = 0; i < 60; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.width = (Math.random() * 9 + 5) + 'px';
+        c.style.height = c.style.width;
+        c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        c.style.animationDuration = (Math.random() * 2.5 + 2.5) + 's';
+        c.style.animationDelay = (Math.random() * 1) + 's';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 7000);
+      }
+    }, 800);
+  });
+</script>
+
+</body>
+</html>
