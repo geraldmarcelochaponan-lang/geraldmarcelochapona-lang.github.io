@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💙 Una carta para Dennis Jeanpier Hurtado Acosta 💛</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:Georgia,'Times New Roman',serif;color:#fff;min-height:100vh;overflow-x:hidden;position:relative;
+    background:
+      radial-gradient(1000px 650px at 18% 8%, rgba(59,130,246,.55) 0%, transparent 60%),
+      radial-gradient(900px 620px at 86% 18%, rgba(245,158,11,.28) 0%, transparent 55%),
+      radial-gradient(800px 600px at 50% 100%, rgba(29,78,216,.55) 0%, transparent 62%),
+      linear-gradient(180deg,#020617 0%,#08204d 34%,#0b3a8f 68%,#071a42 100%);
+  }
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .star{position:absolute;border-radius:50%;background:#fde68a;box-shadow:0 0 8px #fbbf24;animation:twinkle var(--d) ease-in-out infinite alternate}
+  @keyframes twinkle{from{transform:scale(.6);opacity:.35}to{transform:scale(1.5);opacity:1}}
+  #canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:7}
+  .moon{position:fixed;top:30px;right:36px;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe6,#fde68a 55%,#d97706);box-shadow:0 0 42px rgba(253,224,71,.8),0 0 100px rgba(253,224,71,.3);z-index:1}
+  .wrap{position:relative;z-index:10;max-width:940px;margin:0 auto;padding:32px 20px 70px;text-align:center}
+  .badge{display:inline-flex;gap:8px;align-items:center;margin-top:14px;background:rgba(255,255,255,.09);border:1px solid rgba(253,224,71,.65);backdrop-filter:blur(10px);padding:10px 18px;border-radius:999px;font-family:Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;font-size:12px;font-weight:800;color:#fde68a;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .screen{display:none}
+  .screen.active{display:block;animation:fadeUp .8s cubic-bezier(.22,1,.36,1) both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+  h1{margin-top:28px;font-weight:400;line-height:1.08}
+  h1 .small{display:block;font-family:Arial,sans-serif;font-size:clamp(.82rem,2.5vw,1.1rem);letter-spacing:.34em;text-transform:uppercase;color:#93c5fd;margin-bottom:14px;font-weight:700}
+  .name{font-family:"Brush Script MT","Segoe Script",cursive;font-size:clamp(2.7rem,8.5vw,5.4rem);line-height:1.12;padding:0 8px 10px;display:block;background:linear-gradient(90deg,#fff7cc,#ffd700,#93c5fd,#ffd700,#fff7cc);background-size:300% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;filter:drop-shadow(0 7px 22px rgba(245,158,11,.40))}
+  @keyframes shine{to{background-position:300% center}}
+  .subtitle{max-width:680px;margin:8px auto 0;font-size:clamp(1.05rem,2.7vw,1.3rem);line-height:1.7;color:#dbeafe;font-style:italic}
+  .divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:24px auto 4px;color:#fbbf24}
+  .divider::before,.divider::after{content:"";height:1px;width:105px;background:linear-gradient(90deg,transparent,#f59e0b)}
+  .divider::after{background:linear-gradient(90deg,#f59e0b,transparent)}
+  button{cursor:pointer;border:none;font-family:Arial,sans-serif;font-weight:800;transition:.25s}
+  button:active{transform:scale(.96)}
+
+  /* SOBRE */
+  .envelope-stage{margin-top:20px;transition:opacity .55s ease,transform .55s ease}
+  .envelope-stage.gone{opacity:0;transform:scale(.92) translateY(10px);pointer-events:none}
+  .envelope{position:relative;width:min(350px,84vw);height:222px;margin:20px auto 6px;cursor:pointer;perspective:900px;filter:drop-shadow(0 24px 38px rgba(0,0,0,.45));transition:transform .3s;animation:envfloat 3.2s ease-in-out infinite}
+  .envelope:hover{transform:scale(1.035)}
+  @keyframes envfloat{0%,100%{margin-top:20px}50%{margin-top:12px}}
+  .env-back{position:absolute;inset:0;background:linear-gradient(135deg,#2563eb,#0ea5e9);border:2px solid #fbbf24;border-radius:15px}
+  .env-letter{position:absolute;left:7%;right:7%;top:13%;height:78%;background:linear-gradient(180deg,#fffdf7,#dbeafe);border:1px solid #fcd34d;border-radius:9px;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;z-index:1;transition:transform .85s cubic-bezier(.22,1,.36,1) .18s;color:#1d4ed8}
+  .env-letter .mini{font-size:44px}
+  .env-letter .lines{font-family:Georgia,serif;font-size:13px;font-style:italic;color:#64748b}
+  .env-front{position:absolute;inset:0;background:linear-gradient(160deg,#3b82f6,#1e3a8a);clip-path:polygon(0 30%,50% 64%,100% 30%,100% 100%,0 100%);z-index:3;border-radius:15px}
+  .env-flap{position:absolute;left:0;right:0;top:0;height:57%;background:linear-gradient(180deg,#fde68a,#f59e0b);clip-path:polygon(0 0,100% 0,50% 100%);z-index:4;transform-origin:top center;transition:transform .8s cubic-bezier(.22,1,.36,1);border-radius:15px 15px 0 0}
+  .env-seal{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);z-index:5;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7cc,#fbbf24 55%,#b45309);display:flex;align-items:center;justify-content:center;font-size:27px;box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 2px 6px rgba(255,255,255,.8);transition:.45s;border:2px solid #fff3c4}
+  .envelope.open .env-flap{transform:rotateX(180deg);z-index:0}
+  .envelope.open .env-letter{transform:translateY(-34%)}
+  .envelope.open .env-seal{transform:translate(-50%,-50%) scale(0);opacity:0}
+  .tap{font-family:Arial,sans-serif;font-size:14px;color:#bfdbfe;margin-top:10px}
+  .btn-open{margin-top:16px;padding:16px 30px;border-radius:999px;font-size:17px;color:#451a03;background:linear-gradient(90deg,#fde68a,#f59e0b,#fde68a);background-size:200% auto;box-shadow:0 14px 34px rgba(245,158,11,.45);animation:glow 1.9s ease-in-out infinite alternate}
+  .btn-open:hover{background-position:right center;transform:translateY(-2px) scale(1.03)}
+  @keyframes glow{from{box-shadow:0 12px 30px rgba(253,224,71,.35)}to{box-shadow:0 16px 44px rgba(245,158,11,.72)}}
+
+  /* CARTA */
+  #letterWrap{max-height:0;opacity:0;overflow:hidden;transform:translateY(26px) scale(.97);transition:max-height 1.2s cubic-bezier(.22,1,.36,1),opacity .9s ease,transform .9s ease;margin:0 auto}
+  #letterWrap.open{max-height:3500px;opacity:1;transform:none;margin-top:28px}
+  .letter{max-width:800px;margin:0 auto;text-align:left;background:linear-gradient(180deg,#fffdf7 0%,#eff6ff 78%,#dbeafe 100%);color:#08204d;border:2px solid #f59e0b;border-radius:28px;padding:40px 34px;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 45px rgba(245,158,11,.28);position:relative}
+  .letter::before{content:"";position:absolute;inset:9px;border:1px solid rgba(29,78,216,.30);border-radius:21px;pointer-events:none}
+  .letter::after{content:"💙💛";position:absolute;right:22px;top:14px;font-size:24px;letter-spacing:3px;opacity:.9}
+  .letter h2{font-family:"Brush Script MT","Segoe Script",cursive;font-size:2.5rem;color:#b45309;font-weight:400;margin-bottom:14px}
+  .letter p{font-size:1.13rem;line-height:1.92;margin-bottom:16px;color:#1e3a5f;position:relative;z-index:1}
+  .letter p b{color:#1d4ed8}
+  .letter .gold-text{color:#b45309;font-weight:bold}
+  .highlight{background:linear-gradient(transparent 60%, rgba(253,224,71,.65) 60%)}
+  .letter .poem{font-style:italic;border-left:3px solid #f59e0b;padding:6px 0 6px 16px;background:rgba(59,130,246,.07);border-radius:0 12px 12px 0}
+  .final-q{margin:24px auto 6px;text-align:center;background:linear-gradient(135deg,#08204d,#1d4ed8 60%,#0ea5e9);border:2px solid #fbbf24;border-radius:22px;padding:28px 22px;color:#fff;position:relative;z-index:1;box-shadow:0 16px 36px rgba(8,32,77,.35)}
+  .final-q .q-small{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#93c5fd;font-weight:800}
+  .final-q .q-main{font-family:"Brush Script MT","Segoe Script",cursive;font-size:clamp(1.9rem,5.5vw,2.8rem);line-height:1.25;color:#fde68a;margin-top:8px}
+  .final-q .q-year{font-family:Arial,sans-serif;font-weight:800;font-size:1.05rem;color:#dbeafe;margin-top:8px;line-height:1.6}
+  .sign{margin-top:20px;text-align:right;font-family:"Brush Script MT","Segoe Script",cursive;font-size:1.85rem;color:#b45309;line-height:1.3;position:relative;z-index:1}
+  .sign small{display:block;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#2563eb;font-weight:700;margin-bottom:4px}
+
+  .proposal{max-width:720px;margin:26px auto 0;background:rgba(255,255,255,.10);border:1px solid rgba(253,224,71,.6);border-radius:24px;padding:26px 22px;backdrop-filter:blur(13px)}
+  .proposal p{font-family:Arial,sans-serif;font-weight:800;font-size:1.08rem;line-height:1.6;color:#fff}
+  .btns{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .btn-accept{padding:16px 34px;border-radius:999px;font-size:17px;color:#451a03;background:linear-gradient(90deg,#fde68a,#f59e0b,#fde68a);background-size:200% auto;box-shadow:0 14px 34px rgba(245,158,11,.45);animation:glow 1.9s ease-in-out infinite alternate}
+  .btn-accept:hover{background-position:right center;transform:translateY(-2px) scale(1.03)}
+  .btn-think{padding:16px 28px;border-radius:999px;font-size:16px;color:#fff;background:rgba(255,255,255,.11);border:1px solid rgba(253,224,71,.65);backdrop-filter:blur(10px)}
+  .btn-think:hover{background:rgba(253,224,71,.18);transform:translateY(-2px)}
+  .hint{font-family:Arial,sans-serif;font-size:13px;color:#bfdbfe;margin-top:13px;line-height:1.6}
+
+  /* pantalla broma */
+  .prank-card{max-width:800px;margin:26px auto 0;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.08));border:2px solid rgba(253,224,71,.8);border-radius:30px;padding:40px 30px;backdrop-filter:blur(16px);box-shadow:0 28px 70px rgba(0,0,0,.45),0 0 45px rgba(245,158,11,.25);position:relative;overflow:hidden}
+  .prank-card::before{content:"";position:absolute;inset:9px;border:1px solid rgba(253,224,71,.35);border-radius:23px;pointer-events:none}
+  .laugh{font-size:64px;display:inline-block;animation:bounce 1s ease-in-out infinite alternate}
+  @keyframes bounce{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-14px) rotate(5deg)}}
+  #prankTitle{font-size:clamp(2.6rem,8vw,4.8rem);line-height:1.12;margin:14px 0 8px;font-weight:400}
+  #prankTitle .gold{background:linear-gradient(90deg,#fff7cc,#ffd700,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .prank-big{font-family:Arial,sans-serif;font-weight:900;font-size:clamp(1.35rem,4.5vw,2.15rem);line-height:1.4;color:#fde68a}
+  .prank-sub{font-size:1.16rem;line-height:1.8;color:#dbeafe;max-width:620px;margin:16px auto 0}
+  .prank-sign{font-family:"Brush Script MT","Segoe Script",cursive;font-size:2rem;color:#fcd34d;margin-top:22px;line-height:1.3}
+  .prank-sign small{display:block;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:#93c5fd;font-weight:800;margin-bottom:5px}
+  .btn-again{margin-top:24px;padding:14px 26px;border-radius:999px;font-size:15px;color:#08204d;background:linear-gradient(90deg,#bfdbfe,#fde68a);box-shadow:0 12px 28px rgba(59,130,246,.35)}
+  .btn-again:hover{transform:translateY(-2px)}
+  .btn-shout{margin-top:12px;padding:13px 24px;border-radius:999px;font-size:14px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(253,224,71,.6)}
+  footer{margin-top:36px;font-family:Arial,sans-serif;font-size:13px;color:#93c5fd;line-height:1.8}
+  footer b{color:#fde68a}
+  .float{position:fixed;z-index:4;pointer-events:none;animation:rise linear forwards;opacity:0}
+  @keyframes rise{0%{transform:translateY(0) rotate(0) scale(1);opacity:0}10%{opacity:.95}100%{transform:translateY(-112vh) rotate(330deg) scale(1.25);opacity:0}}
+  @media(max-width:560px){.moon{width:50px;height:50px;top:16px;right:14px}.letter,.prank-card{padding:30px 21px}.btn-accept,.btn-think{width:100%;max-width:320px}.envelope{height:200px}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="moon"></div>
+<canvas id="canvas"></canvas>
+
+<main class="wrap">
+  <!-- PANTALLA INICIAL: SOBRE + CARTA -->
+  <section id="initialScreen" class="screen active">
+    <div class="badge">💌 Tienes una carta 💙💛</div>
+    <h1>
+      <span class="small">Esta carta es para ti</span>
+      <span class="name">Dennis Jeanpier Hurtado Acosta</span>
+    </h1>
+    <p class="subtitle">Hay palabras que no caben en un mensaje corto... por eso te preparé una carta, escrita con todo mi corazón. 💙</p>
+    <div class="divider">✦ &nbsp; 💙 &nbsp; ✦</div>
+
+    <!-- SOBRE -->
+    <div class="envelope-stage" id="envelopeStage">
+      <div class="envelope" id="envelope" onclick="openLetter()" role="button" aria-label="Abrir la carta">
+        <div class="env-back"></div>
+        <div class="env-letter"><span class="mini">💌</span><span class="lines">para Dennis, con amor...</span></div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <div class="env-seal">💙</div>
+      </div>
+      <p class="tap">👆 Toca el sobre para abrir la carta...</p>
+      <button class="btn-open" onclick="openLetter()">💌 Abrir mi carta para ti</button>
+    </div>
+
+    <!-- CARTA -->
+    <div id="letterWrap">
+      <article class="letter">
+        <h2>Querido Dennis,</h2>
+        <p>Hay personas que llegan a tu vida sin hacer ruido y, sin darse cuenta, <b>se quedan para siempre en tu corazón</b>. Tú eres una de ellas.</p>
+        <p>Desde que te conocí, algo cambió en mí. Mis días se sienten más bonitos cuando pienso en ti, tu sonrisa me ilumina incluso en mis momentos más difíciles, y tu voz tiene esa calma que me hace sentir que todo estará bien. 💙</p>
+        <p class="poem">Contigo, hasta lo más simple se vuelve especial: una conversación, una risa compartida, un silencio cómodo a tu lado... Todo contigo se siente como hogar. ✨</p>
+        <p>Me gusta tu forma de ser, tu nobleza, tu sinceridad y esa manera tuya de estar presente. Sin proponértelo, te convertiste en la persona en la que pienso al despertar y también en la última en la que pienso antes de dormir.</p>
+        <p>Y hoy quiero confesarte algo con toda sinceridad: <span class="highlight">siento un amor muy bonito por ti</span>. No es algo pasajero, es un sentimiento que creció día a día, con respeto, con cariño y con la esperanza de construir algo verdadero a tu lado.</p>
+        <p>He imaginado muchas veces este <b>2027</b>: caminar de la mano contigo, apoyarnos en los días difíciles, celebrar juntos cada logro, reírnos hasta que nos duela el estómago y construir recuerdos que atesoremos toda la vida. Quiero ser tu compañera, tu apoyo, tu paz... y que tú seas el mío. 💛</p>
+        <p>Porque para mí, <span class="gold-text">ser compañeros de vida</span> es caminar juntos en la misma dirección, cuidarnos, respetarnos y elegirnos todos los días, incluso cuando la vida se ponga difícil.</p>
+        <p>Dennis, esta carta nació de mi corazón y lleva todo el valor que necesitaba para decirte lo que siento. Ahora solo falta tu respuesta...</p>
+
+        <div class="final-q">
+          <div class="q-small">✨ Mi pregunta para ti ✨</div>
+          <div class="q-main">Dennis, ¿te gustaría ser<br>mi compañero de vida?</div>
+          <div class="q-year">💙 Y empezar juntos este 2027 💛</div>
+        </div>
+
+        <div class="sign">
+          <small>Con todo mi amor y respeto</small>
+          Zuleyka Johana Santisteban Baldera
+        </div>
+      </article>
+
+      <div class="proposal">
+        <p>💙 Dennis, acabas de leer mi corazón...<br>¿Aceptas lo que quiero decirte?</p>
+        <div class="btns">
+          <button class="btn-accept" onclick="revealPrank('accept')">💛 Aceptar ✨</button>
+          <button class="btn-think" onclick="revealPrank('think')">Déjame pensarlo... 💙</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA: REVELACIÓN DE LA BROMA -->
+  <section id="prankScreen" class="screen">
+    <div class="badge">🎉 ¡Sorpresa! 💙💛</div>
+    <div class="prank-card">
+      <div class="laugh" id="prankEmoji">😂</div>
+      <h2 id="prankTitle"><span class="gold">¡Caíste!</span> 😂</h2>
+      <p class="prank-big" id="prankBig">Feliz Día de los Inocentes, hermano 🎉</p>
+      <p class="prank-sub" id="prankSub">Casi crees que era una declaración de amor de verdad... ¡pero era solo una bromita preparada con mucho cariño! 💙💛</p>
+      <div class="prank-sign">
+        <small id="prankSignLabel">Con cariño,</small>
+        <span id="prankSign">Zuleyka 💙💛</span>
+      </div>
+      <div>
+        <button class="btn-again" onclick="resetPrank()">↺ Volver a ver la broma 😂</button><br>
+        <button class="btn-shout" onclick="shout()">¡Zuleyka, me engañaste! 😂🎉</button>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:18px;font-size:15px;color:#fde68a">💙💛 Con cariño para Dennis, de parte de Zuleyka 💛💙</p>
+  </section>
+
+  <footer>
+    Hecho con 💙 y mucho valor por <b>Zuleyka Johana Santisteban Baldera</b><br>
+    Para <b>Dennis Jeanpier Hurtado Acosta</b> 💛
+  </footer>
+</main>
+
+<script>
+  // Destellos dorados
+  const stars=document.getElementById('stars');
+  for(let i=0;i<150;i++){
+    const s=document.createElement('span'); s.className='star';
+    const sz=Math.random()*3+1;
+    s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;--d:${Math.random()*2+1.2}s;animation-delay:${Math.random()*2}s`;
+    stars.appendChild(s);
+  }
+
+  // Confeti azul y dorado + corazones
+  const canvas=document.getElementById('canvas'), ctx=canvas.getContext('2d');
+  let W,H; function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight} resize(); addEventListener('resize',resize);
+  const colors=['#ffd700','#f59e0b','#fde68a','#60a5fa','#2563eb','#93c5fd','#ffffff'];
+  let parts=[];
+  function burst(x,y,n,heart){
+    n=n||70;
+    for(let i=0;i<n;i++){
+      const a=Math.random()*Math.PI*2, sp=Math.random()*(heart?3.2:5.4)+.8;
+      parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-(heart?1.3:.4),life:1,decay:Math.random()*.013+.006,color:colors[Math.floor(Math.random()*colors.length)],size:Math.random()*3+1.5,heart:!!heart,rot:Math.random()*Math.PI*2,vr:(Math.random()-.5)*.25,w:Math.random()*8+4,h:Math.random()*5+3,grav:heart?-.015:.06});
+    }
+  }
+  function drawHeart(x,y,size,color,alpha){
+    ctx.save(); ctx.globalAlpha=alpha; ctx.fillStyle=color; ctx.translate(x,y); ctx.scale(size/18,size/18);
+    ctx.beginPath(); ctx.moveTo(0,6);
+    ctx.bezierCurveTo(0,0,-9,-2,-9,-7); ctx.bezierCurveTo(-9,-13,-3,-15,0,-9);
+    ctx.bezierCurveTo(3,-15,9,-13,9,-7); ctx.bezierCurveTo(9,-2,0,0,0,6);
+    ctx.fill(); ctx.restore();
+  }
+  function loop(){
+    ctx.clearRect(0,0,W,H);
+    parts=parts.filter(p=>p.life>0);
+    for(const p of parts){
+      p.x+=p.vx; p.y+=p.vy; p.vy+=p.grav; p.vx*=.985; p.vy*=.99; p.life-=p.decay; p.rot+=p.vr;
+      if(p.heart){ drawHeart(p.x,p.y,p.size*3.2,p.color,Math.max(0,p.life)); }
+      else{ ctx.save(); ctx.globalAlpha=Math.max(0,p.life); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.fillStyle=p.color; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore(); }
+    }
+    ctx.globalAlpha=1; requestAnimationFrame(loop);
+  }
+  loop();
+  setTimeout(()=>burst(W*.5,H*.3,36,true),650);
+  setInterval(()=>burst(Math.random()*W, Math.random()*H*.35+H*.06, 24, Math.random()>.45),2700);
+
+  // Elementos flotantes
+  const flo=['💙','💛','✨','💎','⭐','🎉','😂'];
+  function spawnFloat(x,y,custom){
+    const el=document.createElement('div'); el.className='float';
+    el.textContent=custom||flo[Math.floor(Math.random()*flo.length)];
+    if(x!==undefined){el.style.left=x+'px'; el.style.top=(y-18)+'px';}
+    else{el.style.left=(Math.random()*innerWidth)+'px'; el.style.bottom='-60px';}
+    el.style.fontSize=(20+Math.random()*26)+'px';
+    el.style.animationDuration=(3.4+Math.random()*2.6)+'s';
+    document.body.appendChild(el); setTimeout(()=>el.remove(),6200);
+  }
+  setInterval(()=>spawnFloat(),1150);
+  addEventListener('pointerdown',e=>{ if(e.target.tagName!=='BUTTON' && !e.target.closest('.envelope')){burst(e.clientX,e.clientY,24,true); spawnFloat(e.clientX,e.clientY);} });
+
+  function bigConfetti(){
+    for(let i=0;i<10;i++) setTimeout(()=>burst(Math.random()*W, Math.random()*H*.55+H*.08, 85, i%3===0), i*170);
+    for(let i=0;i<26;i++) setTimeout(()=>spawnFloat(undefined,undefined, i%5===0?'😂':undefined), i*95);
+  }
+
+  // ABRIR CARTA
+  let opened=false;
+  function openLetter(){
+    if(opened) return; opened=true;
+    const env=document.getElementById('envelope');
+    const stage=document.getElementById('envelopeStage');
+    const letter=document.getElementById('letterWrap');
+    env.classList.add('open');
+    const r=env.getBoundingClientRect();
+    burst(r.left+r.width/2, r.top+r.height/2, 55, true);
+    for(let i=0;i<14;i++) setTimeout(()=>spawnFloat(undefined,undefined, i%3===0?'💙':'💛'), i*110);
+    setTimeout(()=>{
+      stage.classList.add('gone');
+      setTimeout(()=>{ stage.style.display='none'; },560);
+    },950);
+    setTimeout(()=>{
+      letter.classList.add('open');
+      burst(W*.5, H*.28, 60, true);
+    },1250);
+    setTimeout(()=>letter.scrollIntoView({behavior:'smooth',block:'start'}),1350);
+  }
+
+  function revealPrank(kind){
+    const initial=document.getElementById('initialScreen');
+    const prank=document.getElementById('prankScreen');
+    const title=document.getElementById('prankTitle');
+    const big=document.getElementById('prankBig');
+    const sub=document.getElementById('prankSub');
+    const emoji=document.getElementById('prankEmoji');
+    const sign=document.getElementById('prankSign');
+    const signLabel=document.getElementById('prankSignLabel');
+
+    if(kind==='accept'){
+      emoji.textContent='😂';
+      title.innerHTML='<span class="gold">¡Caíste!</span> 😂';
+      big.textContent='Feliz Día de los Inocentes, hermano 🎉';
+      sub.textContent='Jajaja... ¡sabía que ibas a aceptar enseguida! 😏 Casi crees que era una declaración de amor de verdad, pero era solo una bromita preparada con mucho cariño. 💙💛';
+      signLabel.textContent='Con cariño,';
+      sign.textContent='Zuleyka 💙💛';
+    }else{
+      emoji.textContent='😏';
+      title.innerHTML='<span class="gold">¡También caíste!</span> 😂';
+      big.innerHTML='Okey... te esperaré tu respuesta 😏💛<br>Feliz Día de los Inocentes, hermano 🎉';
+      sub.textContent='Jajaja, te tomaste tu tiempo para pensarlo... ¡y al final igual caíste en la broma! 😂💙💛';
+      signLabel.textContent='';
+      sign.textContent='Zuleyka 💙💛';
+    }
+    initial.classList.remove('active');
+    prank.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+    bigConfetti();
+  }
+
+  function resetPrank(){
+    document.getElementById('prankScreen').classList.remove('active');
+    document.getElementById('initialScreen').classList.add('active');
+    // reiniciar sobre y carta
+    opened=false;
+    document.getElementById('envelope').classList.remove('open');
+    const stage=document.getElementById('envelopeStage');
+    stage.style.display='block';
+    requestAnimationFrame(()=>stage.classList.remove('gone'));
+    document.getElementById('letterWrap').classList.remove('open');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function shout(){
+    bigConfetti();
+    document.getElementById('prankSub').innerHTML='😂💙💛 ¡Lo siento, Dennis! La broma salió perfecta. ¡Te quiero mucho como hermano! 💙💛😂';
+  }
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
