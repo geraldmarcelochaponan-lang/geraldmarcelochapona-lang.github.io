@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Para Diana Medina Urrutia — De Gerald Fernando Marcelo Chapoñan</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:Georgia,'Times New Roman',serif;color:#fff;min-height:100vh;overflow-x:hidden;position:relative;
+    background:radial-gradient(1000px 700px at 15% 10%, rgba(219,39,119,.45) 0%, transparent 60%),
+               radial-gradient(900px 650px at 88% 22%, rgba(168,85,247,.40) 0%, transparent 55%),
+               radial-gradient(800px 600px at 50% 95%, rgba(245,158,11,.22) 0%, transparent 60%),
+               linear-gradient(180deg,#16051f 0%,#2b0a2e 38%,#3b0f2f 70%,#15061d 100%);
+  }
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d) ease-in-out infinite alternate}
+  @keyframes twinkle{from{transform:scale(.6);opacity:.3}to{transform:scale(1.45);opacity:1}}
+  #canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+  .moon{position:fixed;top:32px;right:36px;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe6,#fde68a 55%,#f59e0b);box-shadow:0 0 42px rgba(253,224,71,.85),0 0 100px rgba(253,224,71,.3);z-index:1}
+  .wrap{position:relative;z-index:10;max-width:980px;margin:0 auto;padding:30px 20px 70px;text-align:center}
+  .badge{display:inline-flex;gap:8px;align-items:center;margin-top:16px;background:rgba(255,255,255,.10);border:1px solid rgba(249,168,212,.55);backdrop-filter:blur(10px);padding:10px 18px;border-radius:999px;font-family:Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;font-size:12px;font-weight:800;color:#fbcfe8}
+  h1{margin-top:28px;font-weight:400;line-height:1.05}
+  h1 .small{display:block;font-family:Arial,sans-serif;font-size:clamp(.82rem,2.5vw,1.1rem);letter-spacing:.34em;text-transform:uppercase;color:#f9a8d4;margin-bottom:14px;font-weight:700}
+  .name{font-family:"Brush Script MT","Segoe Script",cursive;font-size:clamp(2.9rem,9vw,6rem);line-height:1.12;padding:0 8px 8px;display:block;background:linear-gradient(90deg,#fff,#fbcfe8,#ffd700,#ff6ec7,#fbcfe8,#fff);background-size:300% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;filter:drop-shadow(0 8px 24px rgba(255,105,180,.4))}
+  @keyframes shine{to{background-position:300% center}}
+  .subtitle{max-width:700px;margin:12px auto 0;font-size:clamp(1.05rem,2.7vw,1.35rem);line-height:1.7;color:#fce7f3;font-style:italic}
+  .from{margin-top:18px;font-family:Arial,sans-serif;font-size:14px;color:#fde68a;line-height:1.7}
+  .from b{font-size:16px}
+  .divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:28px auto 4px;color:#f472b6}
+  .divider::before,.divider::after{content:"";height:1px;width:110px;background:linear-gradient(90deg,transparent,#f472b6)}
+  .divider::after{background:linear-gradient(90deg,#f472b6,transparent)}
+  button{cursor:pointer;border:none;font-family:Arial,sans-serif;font-weight:800;transition:.25s}
+  button:active{transform:scale(.96)}
+  .btn-reveal{margin-top:22px;padding:18px 30px;border-radius:999px;font-size:clamp(1rem,3vw,1.15rem);color:#4a044e;background:linear-gradient(90deg,#fde68a,#f9a8d4,#fde68a);background-size:200% auto;box-shadow:0 14px 36px rgba(249,168,212,.5);animation:glow 1.8s ease-in-out infinite alternate}
+  .btn-reveal:hover{background-position:right center;transform:translateY(-2px) scale(1.02)}
+  @keyframes glow{from{box-shadow:0 12px 32px rgba(253,224,71,.35)}to{box-shadow:0 16px 46px rgba(255,110,199,.75)}}
+  .hint{font-family:Arial,sans-serif;font-size:13px;color:#d8b4fe;margin-top:14px;line-height:1.6}
+  /* carta oculta */
+  #letterWrap{max-height:0;opacity:0;overflow:hidden;transform:translateY(24px) scale(.97);transition:all 1s cubic-bezier(.22,1,.36,1);margin:0 auto}
+  #letterWrap.open{max-height:2200px;opacity:1;transform:none;margin-top:34px}
+  .letter{max-width:800px;margin:0 auto;text-align:left;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,240,248,.97));color:#4a044e;border-radius:28px;padding:38px 32px;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 6px rgba(249,168,212,.25);position:relative}
+  .letter::before{content:"💌";position:absolute;right:20px;top:14px;font-size:44px;opacity:.9}
+  .letter h2{font-family:"Brush Script MT","Segoe Script",cursive;font-size:2.5rem;color:#be185d;font-weight:400;margin-bottom:14px}
+  .letter p{font-size:1.14rem;line-height:1.9;margin-bottom:16px;color:#3f1230}
+  .letter p b{color:#be185d}
+  .letter .highlight{background:linear-gradient(transparent 62%, #fbcfe8 62%);font-weight:bold}
+  .sign{margin-top:20px;text-align:right}
+  .sign .small2{font-family:Arial,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9d174d;font-weight:700}
+  .signature{font-family:"Brush Script MT","Segoe Script",cursive;font-size:clamp(1.7rem,5vw,2.4rem);color:#be185d;line-height:1.25;max-width:420px;margin-left:auto}
+  /* pregunta final */
+  #question{max-height:0;opacity:0;overflow:hidden;transition:all .9s ease;margin:0 auto}
+  #question.open{max-height:600px;opacity:1;margin-top:30px}
+  .qbox{max-width:700px;margin:0 auto;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.07));border:1px solid rgba(249,168,212,.5);border-radius:26px;padding:30px 24px;backdrop-filter:blur(14px)}
+  .qbox h3{font-family:"Brush Script MT","Segoe Script",cursive;font-size:2.3rem;color:#fde68a;font-weight:400;margin-bottom:10px}
+  .qbox p{font-family:Arial,sans-serif;line-height:1.7;color:#fce7f3;font-size:1rem}
+  .qbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .btn-yes{padding:15px 30px;border-radius:999px;font-size:17px;color:#500724;background:linear-gradient(90deg,#fbcfe8,#ff6ec7,#fde68a);box-shadow:0 12px 30px rgba(255,110,199,.5)}
+  .btn-yes:hover{transform:translateY(-2px) scale(1.04)}
+  .btn-think{padding:15px 24px;border-radius:999px;font-size:15px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35)}
+  #answer{margin-top:18px;font-family:Georgia,serif;font-size:1.15rem;line-height:1.7;color:#fde68a;min-height:10px}
+  .wishes{margin-top:40px}
+  .wishes h2{font-size:clamp(1.7rem,5vw,2.4rem);font-weight:400}
+  .wishes p.sub{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.1em;color:#d8b4fe;margin-top:8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:15px;margin-top:20px}
+  .wish{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-top:3px solid #ff6ec7;border-radius:20px;padding:22px 17px;backdrop-filter:blur(12px);transition:.3s}
+  .wish:hover{transform:translateY(-5px)}
+  .wish:nth-child(2){border-top-color:#ffd700}.wish:nth-child(3){border-top-color:#34d399}.wish:nth-child(4){border-top-color:#60a5fa}
+  .wish .icon{font-size:38px;margin-bottom:9px}
+  .wish h4{font-family:Arial,sans-serif;margin-bottom:7px}
+  .wish p{font-family:Arial,sans-serif;font-size:.93rem;line-height:1.6;color:#f5d0fe}
+  footer{margin-top:38px;font-family:Arial,sans-serif;font-size:13px;color:#c084fc;line-height:1.8}
+  .heart{color:#f472b6;display:inline-block;animation:beat 1.2s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.35)}60%{transform:scale(1.12)}}
+  .big-year{font-family:Arial,sans-serif;font-weight:900;font-size:clamp(3rem,11vw,6rem);margin-top:36px;line-height:1;background:linear-gradient(180deg,#fff,#fbcfe8 45%,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .float{position:fixed;z-index:4;pointer-events:none;animation:rise linear forwards;opacity:0}
+  @keyframes rise{0%{transform:translateY(0) rotate(0) scale(1);opacity:0}10%{opacity:.95}100%{transform:translateY(-112vh) rotate(330deg) scale(1.25);opacity:0}}
+  @media(max-width:560px){.moon{width:50px;height:50px;top:16px;right:14px}.letter{padding:30px 21px}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="moon"></div>
+<canvas id="canvas"></canvas>
+
+<main class="wrap">
+  <div class="badge">✨ Un mensaje de Año Nuevo... y algo más 💖</div>
+
+  <h1>
+    <span class="small">Esta página es para ti</span>
+    <span class="name">Diana Medina Urrutia</span>
+  </h1>
+
+  <p class="subtitle">¡Feliz Año Nuevo, Diana! 🎆<br>Que el 2027 te traiga todo lo bonito que mereces... pero antes de que empiece, necesito decirte algo con todo mi corazón.</p>
+
+  <p class="from">De parte de<br><b>Gerald Fernando Marcelo Chapoñan</b> 💌</p>
+
+  <div class="divider">✦ &nbsp; 💖 &nbsp; ✦</div>
+
+  <button class="btn-reveal" id="revealBtn" onclick="revealLetter()">💌 Toca aquí, Diana... tengo algo que confesarte</button>
+  <p class="hint">Toca cualquier parte de la pantalla para hacer llover corazones ✨<br>Pero este botón guarda el mensaje más importante.</p>
+
+  <!-- CARTA / CONFESIÓN -->
+  <div id="letterWrap">
+    <section class="letter">
+      <h2>Querida Diana,</h2>
+      <p>Llevo mucho tiempo queriendo decirte esto, y este Año Nuevo me dio el valor que me faltaba. Porque un año nuevo es un nuevo comienzo... y yo quiero empezar el mío siendo sincero contigo.</p>
+      <p>Desde que te conocí, hay algo en ti que no puedo dejar de notar: <b>tu sonrisa, tu forma de ser, tu alegría</b>. Haces que cualquier día normal se sienta especial, y sin darte cuenta, te has quedado en mis pensamientos más de lo que imaginas.</p>
+      <p>Quiero que sepas que <span class="highlight">siento algo muy bonito por ti</span>. No es algo pasajero ni una broma: es un sentimiento sincero que nació poco a poco y que hoy quiero confesarte con respeto y con todo el corazón.</p>
+      <p>No te escribo para presionarte ni para pedirte una respuesta inmediata. Solo quería que lo supieras. Y si me lo permites, me encantaría <b>conocerte más, compartir este 2027 contigo</b>, hacerte reír, acompañarte en lo bueno y en lo difícil, y cuidarte siempre con respeto y cariño.</p>
+      <p>Mi deseo para este Año Nuevo eres tú en mi vida: en mis planes, en mis días y, si tú quieres, en mi corazón. 💖</p>
+      <p>Gracias por leer hasta aquí, Diana. Eres muy especial para mí.</p>
+      <div class="sign">
+        <div class="small2">Con todo mi amor y respeto,</div>
+        <div class="signature">Gerald Fernando Marcelo Chapoñan</div>
+      </div>
+    </section>
+
+    <div class="qbox" style="margin-top:18px">
+      <h3>Diana, ¿me permites intentarlo?</h3>
+      <p>¿Me das la oportunidad de conocernos más y construir algo bonito juntos en este 2027?</p>
+      <div class="qbtns">
+        <button class="btn-yes" onclick="sayYes()">💖 ¡Sí, Gerald!</button>
+        <button class="btn-think" onclick="sayThink()">Necesito pensarlo... 🥺</button>
+      </div>
+      <div id="answer"></div>
+    </div>
+  </div>
+
+  <section class="wishes">
+    <h2>🌟 Y mis deseos para ti en el 2027 🌟</h2>
+    <p class="sub">PASE LO QUE PASE, SIEMPRE TE DESEO LO MEJOR</p>
+    <div class="grid">
+      <div class="wish"><div class="icon">💗</div><h4>Felicidad</h4><p>Que sonrías todos los días, como tú me haces sonreír a mí.</p></div>
+      <div class="wish"><div class="icon">✨</div><h4>Sueños Cumplidos</h4><p>Que todo lo que sueñas se haga realidad este año.</p></div>
+      <div class="wish"><div class="icon">🍀</div><h4>Salud y Bendiciones</h4><p>Salud, paz y cosas buenas para ti y tu familia.</p></div>
+      <div class="wish"><div class="icon">🥂</div><h4>Juntos, si quieres</h4><p>Que este 2027 nos regale muchos momentos bonitos.</p></div>
+    </div>
+  </section>
+
+  <div class="big-year">2027</div>
+  <p style="color:#fbcfe8;line-height:1.7;font-size:1.12rem;max-width:620px;margin:10px auto 0">Que este año sea tan hermoso como tu sonrisa, Diana. 🎆💖</p>
+
+  <footer>Hecho con <span class="heart">♥</span> por <b>Gerald Fernando Marcelo Chapoñan</b><br>Para <b>Diana Medina Urrutia</b> — Feliz Año Nuevo 2027 🇵🇪</footer>
+</main>
+
+<script>
+  // Estrellas
+  const stars=document.getElementById('stars');
+  for(let i=0;i<140;i++){
+    const s=document.createElement('span'); s.className='star';
+    const sz=Math.random()*3+1;
+    s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;--d:${Math.random()*2+1.2}s;animation-delay:${Math.random()*2}s`;
+    stars.appendChild(s);
+  }
+
+  // Canvas: corazones y fuegos
+  const canvas=document.getElementById('canvas'), ctx=canvas.getContext('2d');
+  let W,H; function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight} resize(); addEventListener('resize',resize);
+  const colors=['#ff6ec7','#f9a8d4','#ffd700','#fb7185','#ffffff','#fde68a'];
+  let parts=[];
+  function burst(x,y,heart){
+    const n= heart? 28 : 75;
+    for(let i=0;i<n;i++){
+      const a=Math.random()*Math.PI*2, sp=Math.random()*(heart?3:5.2)+.8;
+      parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-(heart?1.2:0),life:1,decay:Math.random()*.014+.007,color:colors[Math.floor(Math.random()*colors.length)],size:Math.random()*3+1.4,heart:!!heart,grav:heart?-.02:.045});
+    }
+  }
+  function drawHeart(x,y,size,color,alpha){
+    ctx.save(); ctx.globalAlpha=alpha; ctx.fillStyle=color; ctx.translate(x,y); ctx.scale(size/18,size/18);
+    ctx.beginPath(); ctx.moveTo(0,6);
+    ctx.bezierCurveTo(0,0,-9,-2,-9,-7); ctx.bezierCurveTo(-9,-13,-3,-15,0,-9);
+    ctx.bezierCurveTo(3,-15,9,-13,9,-7); ctx.bezierCurveTo(9,-2,0,0,0,6);
+    ctx.fill(); ctx.restore();
+  }
+  function loop(){
+    ctx.clearRect(0,0,W,H);
+    parts=parts.filter(p=>p.life>0);
+    for(const p of parts){
+      p.x+=p.vx; p.y+=p.vy; p.vy+=p.grav; p.vx*=.985; p.life-=p.decay;
+      if(p.heart) drawHeart(p.x,p.y,p.size*3,p.color,Math.max(0,p.life));
+      else{ctx.globalAlpha=Math.max(0,p.life);ctx.beginPath();ctx.arc(p.x,p.y,p.size*p.life+.4,0,Math.PI*2);ctx.fillStyle=p.color;ctx.fill();}
+    }
+    ctx.globalAlpha=1; requestAnimationFrame(loop);
+  }
+  loop();
+  setInterval(()=>burst(Math.random()*W, Math.random()*H*.4+H*.08, Math.random()>.5),2200);
+  setTimeout(()=>burst(W*.5,H*.3,true),700);
+
+  // Corazones flotantes emoji
+  const flo=['💖','💗','💕','✨','🎆','⭐','🥂'];
+  function spawnFloat(x,y){
+    const el=document.createElement('div'); el.className='float';
+    el.textContent=flo[Math.floor(Math.random()*flo.length)];
+    if(x!==undefined){el.style.left=x+'px'; el.style.top=(y-18)+'px';}
+    else{el.style.left=(Math.random()*innerWidth)+'px'; el.style.bottom='-60px';}
+    el.style.fontSize=(20+Math.random()*26)+'px';
+    el.style.animationDuration=(3.4+Math.random()*2.6)+'s';
+    document.body.appendChild(el); setTimeout(()=>el.remove(),6200);
+  }
+  setInterval(()=>spawnFloat(),1100);
+  addEventListener('pointerdown',e=>{burst(e.clientX,e.clientY,true); spawnFloat(e.clientX,e.clientY);});
+
+  let revealed=false;
+  function revealLetter(){
+    if(revealed) return; revealed=true;
+    document.getElementById('letterWrap').classList.add('open');
+    const btn=document.getElementById('revealBtn');
+    btn.textContent='💖 Mi corazón ya te lo dijo todo, Diana 💖';
+    btn.style.pointerEvents='none'; btn.style.opacity='.9';
+    for(let i=0;i<7;i++) setTimeout(()=>burst(Math.random()*W, Math.random()*H*.5+H*.1, i%2===0), i*200);
+    for(let i=0;i<18;i++) setTimeout(()=>spawnFloat(), i*120);
+    setTimeout(()=>document.getElementById('letterWrap').scrollIntoView({behavior:'smooth',block:'start'}),350);
+  }
+
+  function sayYes(){
+    document.getElementById('answer').innerHTML='💖 ¡Gracias, Diana! Prometo cuidarte, respetarte y hacerte sonreír siempre. Este 2027 será nuestro año. — Gerald 💖';
+    for(let i=0;i<12;i++) setTimeout(()=>burst(Math.random()*W, Math.random()*H*.6+H*.08, i%3!==0), i*170);
+    for(let i=0;i<30;i++) setTimeout(()=>spawnFloat(), i*90);
+  }
+  function sayThink(){
+    document.getElementById('answer').innerHTML='🥺 Está bien, Diana. Tómate todo el tiempo que necesites. Te respeto y te agradezco por leer mi corazón. Yo estaré aquí. 💖 — Gerald';
+    burst(innerWidth/2, innerHeight*.4, true);
+  }
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
